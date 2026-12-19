@@ -42,11 +42,11 @@ img,svg{display:block}
 @media(max-width:860px){.nav{display:none}.brand small{display:none}.callbtn span{display:none}.callbtn{padding:10px}}
 
 /* ---------- INTRO: real door ---------- */
-.intro{height:440vh;position:relative}
+.intro{height:230vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a0907}
 .cam{position:absolute;transform-origin:56.3% 54.3%;
-  --d:clamp(0,(var(--p,0) - .1)/.32,1);
-  --z:clamp(0,(var(--p,0) - .38)/.42,1);
+  --d:clamp(0,(var(--p,0) - .01)/.24,1);
+  --z:clamp(0,(var(--p,0) - .26)/.44,1);
   transform:scale(calc(1 + var(--z)*var(--z)*var(--z)*(var(--k,8) - 1)));
   opacity:calc(1 - clamp(0,(var(--p,0) - .78)/.08,1));will-change:transform}
 .cam>img.ext{position:absolute;inset:0;width:100%;height:100%;display:block;filter:saturate(1.05) contrast(1.04) brightness(calc(1 - var(--d)*.25))}
@@ -171,7 +171,9 @@ footer .fl{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margi
 .fab .c{background:var(--goldgrad)}
 .fab .w{animation:pulse 2.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,174,84,.55)}70%{box-shadow:0 0 0 16px rgba(31,174,84,0)}100%{box-shadow:0 0 0 0 rgba(31,174,84,0)}}
-.progress{position:fixed;left:0;top:0;height:3px;z-index:70;width:100%;transform-origin:left;transform:scaleX(var(--sp,0));background:var(--goldgrad)}
+.progress{position:fixed;left:max(6px,1.2vw);top:14vh;bottom:14vh;width:2px;z-index:70;border-radius:2px;background:rgba(226,180,74,.16);pointer-events:none}
+.progress:before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:2px;transform-origin:top;transform:scaleY(var(--sp,0));background:linear-gradient(180deg,#fbe7a1,#e2b44a 60%,#a87420);box-shadow:0 0 8px rgba(226,180,74,.7)}
+.progress:after{content:"";position:absolute;left:50%;top:calc(var(--sp,0)*100%);width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fbe7a1;box-shadow:0 0 0 3px rgba(226,180,74,.25),0 0 14px 3px rgba(255,214,120,.8)}
 @media (prefers-reduced-motion:reduce){.mouse:after,.s-sin .bug,.s-dus .water,.fab .w{animation:none}}
 </style>
 </head>
@@ -481,7 +483,7 @@ footer .fl{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margi
     }
     var h=document.documentElement.scrollHeight-vh;
     prog.style.setProperty('--sp',(window.scrollY/Math.max(1,h)).toFixed(4));
-    top.classList.toggle('solid',window.scrollY>window.innerHeight*3.8);
+    top.classList.toggle('solid',window.scrollY>window.innerHeight*1.9);
   }
   var cam=document.getElementById('cam'),stage=document.querySelector('.stage');
   function fit(){var vw=stage.offsetWidth,vh=stage.offsetHeight,AR=0.75,cx=.563,cy=.543;
