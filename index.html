@@ -272,22 +272,24 @@ footer .fl{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margi
     <div class="shead">
       <span class="k">MİMARİ DENEYİM</span>
       <h2 class="gold">KARACA ile Yapıyı Keşfedin</h2>
-      <p>Önce üç katlı modern yapıyı sinematik bir sunumla görün, ardından ikinci modeli kendi hareketlerinizle keşfedin.</p>
+      <p>Önce modern villayı dışarıdan görün, ardından kapısı açıldığında kamerayla içeri girin. İkinci villayı da serbestçe keşfedin.</p>
       <svg class="orn" viewBox="0 0 150 14"><path d="M0 7h58M92 7h58" stroke="url(#gg)" stroke-width="1.5"/><path d="M75 1l6 6-6 6-6-6z" fill="url(#gg)"/></svg>
     </div>
     <div class="arch-frame" id="arch-frame">
       <canvas id="arch-canvas" aria-label="Üç katlı modern yapının 3D mimari sunumu"></canvas>
       <div class="arch-vignette"></div>
       <div class="arch-meta">
-        <div class="eyebrow" id="arch-kicker">MODEL 01 · SİNEMATİK SUNUM</div>
-        <h3 id="arch-title">Modern Yaşam</h3>
-        <p id="arch-copy">Cam, alüminyum ve mimari detayların üç katlı bir yapıda buluşması.</p>
+        <div class="eyebrow" id="arch-kicker">VİLLA 01 · DIŞ GÖRÜNÜŞ</div>
+        <h3 id="arch-title">KARACA Villa</h3>
+        <p id="arch-copy">Kapısı açılan, iç mekânı keşfedilebilen modern villa.</p>
       </div>
-      <div class="arch-status" id="arch-status">OTOMATİK SUNUM</div>
-      <div class="arch-hint" id="arch-hint">360° keşif için sürükleyin · Yakınlaştırmak için kaydırın</div>
+      <div class="arch-status" id="arch-status">VİLLA SUNUMU</div>
+      <div class="arch-hint" id="arch-hint">Kapıdan içeri girmek için düğmeye basın</div>
       <div class="arch-controls">
-        <button class="arch-btn" id="arch-replay" type="button">SUNUMU TEKRARLA</button>
-        <button class="arch-btn primary" id="arch-explore" type="button">İKİNCİ MODELİ KEŞFET →</button>
+        <button class="arch-btn" id="arch-replay" type="button">DIŞ GÖRÜNÜŞE DÖN</button>
+        <button class="arch-btn primary" id="arch-enter" type="button">VİLLAYA GİR · KAPIYI AÇ</button>
+        <button class="arch-btn" id="arch-explore" type="button">İKİNCİ VİLLA</button>
+        <button class="arch-btn" id="arch-door" type="button" hidden>KAPIYI KAPAT</button>
       </div>
     </div>
     <div class="arch-dots" aria-hidden="true"><span class="active" id="arch-dot-1"></span><span id="arch-dot-2"></span></div>
@@ -831,18 +833,9 @@ if (renderer) {
       const left = r.left, bottom = ch - r.bottom;
       renderer.setViewport(left, bottom, r.width, r.height);
       renderer.setScissor(left, bottom, r.width, r.height);
-      renderer.render(c.scene, c.cam);
-      c.el.parentElement.style.setProperty('--a', a.toFixed(3));
-    }
-  }
-  requestAnimationFrame(frameLoop);
-}
-
-</script>
-
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      rend<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
 
 (() => {
   const frame = document.getElementById('arch-frame');
@@ -850,204 +843,255 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   if (!frame || !canvas) return;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-  } catch (err) { frame.classList.add('arch-no-webgl'); return; }
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch (error) {
+    const status = document.getElementById('arch-status');
+    if (status) status.textContent = '3D WEBGL DESTEKLENMİYOR';
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.12;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b0906);
-  scene.fog = new THREE.Fog(0x0b0906, 15, 29);
-  const camera = new THREE.PerspectiveCamera(34,1,.1,100);
-  camera.position.set(8.8,6.2,10.5);
-  const controls = new OrbitControls(camera,canvas);
+  scene.background = new THREE.Color(0x11100e);
+  scene.fog = new THREE.Fog(0x11100e, 23, 48);
+  const camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
+  const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
-  controls.dampingFactor = .055;
-  controls.minDistance = 6.2;
-  controls.maxDistance = 19;
-  controls.maxPolarAngle = Math.PI*.48;
-  controls.target.set(0,2.1,0);
-  controls.enabled = false;
+  controls.dampingFactor = .07;
   controls.enablePan = false;
+  controls.minDistance = 2.3;
+  controls.maxDistance = 22;
+  controls.maxPolarAngle = Math.PI * .49;
+  controls.enabled = false;
 
-  scene.add(new THREE.HemisphereLight(0xe5edff,0x40301c,2.0));
-  const key = new THREE.DirectionalLight(0xffe0ad,3.2);
-  key.position.set(-5,10,7); key.castShadow = true;
-  key.shadow.mapSize.set(1024,1024); key.shadow.camera.left=-10; key.shadow.camera.right=10;
-  key.shadow.camera.top=12; key.shadow.camera.bottom=-8; scene.add(key);
-  const rim = new THREE.DirectionalLight(0x8da9c4,1.8); rim.position.set(7,6,-6); scene.add(rim);
-  const warm = new THREE.PointLight(0xffbd70,34,13); warm.position.set(0,3.5,5); scene.add(warm);
+  scene.add(new THREE.HemisphereLight(0xeaf1ff, 0x51402a, 2.0));
+  const sun = new THREE.DirectionalLight(0xffe4bf, 3.0);
+  sun.position.set(-7, 12, 9); sun.castShadow = true;
+  sun.shadow.mapSize.set(1536, 1536);
+  sun.shadow.camera.left = -15; sun.shadow.camera.right = 15;
+  sun.shadow.camera.top = 15; sun.shadow.camera.bottom = -15;
+  scene.add(sun);
+  const fill = new THREE.DirectionalLight(0x9db8d2, 1.1);
+  fill.position.set(8, 7, -8); scene.add(fill);
 
-  const mats = {
-    concrete:new THREE.MeshStandardMaterial({color:0xaaa69d,roughness:.78}),
-    pale:new THREE.MeshStandardMaterial({color:0xd9d4c9,roughness:.58}),
-    dark:new THREE.MeshStandardMaterial({color:0x252a2d,metalness:.72,roughness:.27}),
-    frame:new THREE.MeshStandardMaterial({color:0x33383d,metalness:.78,roughness:.22}),
-    glass:new THREE.MeshPhysicalMaterial({color:0x9cc9d8,metalness:.12,roughness:.12,transparent:true,opacity:.42,transmission:.18,thickness:.08,side:THREE.DoubleSide,depthWrite:false}),
-    interior:new THREE.MeshStandardMaterial({color:0xffd49a,emissive:0x6b3b16,emissiveIntensity:.65,roughness:.7}),
-    floor:new THREE.MeshStandardMaterial({color:0x171716,roughness:.84}),
-    gold:new THREE.MeshStandardMaterial({color:0xc89a43,metalness:.82,roughness:.25}),
-    green:new THREE.MeshStandardMaterial({color:0x263b2a,roughness:.95}),
-    stone:new THREE.MeshStandardMaterial({color:0x514b42,roughness:.9})
+  const mat = {
+    wall: new THREE.MeshStandardMaterial({ color: 0xd8d1c4, roughness: .82 }),
+    white: new THREE.MeshStandardMaterial({ color: 0xf0ece4, roughness: .68 }),
+    stone: new THREE.MeshStandardMaterial({ color: 0x77736b, roughness: .92 }),
+    dark: new THREE.MeshStandardMaterial({ color: 0x292d30, metalness: .68, roughness: .3 }),
+    wood: new THREE.MeshStandardMaterial({ color: 0x684226, roughness: .62 }),
+    glass: new THREE.MeshPhysicalMaterial({ color: 0x9fc7d7, roughness: .12, metalness: .08, transparent: true, opacity: .34, transmission: .25, thickness: .08, side: THREE.DoubleSide, depthWrite: false }),
+    floor: new THREE.MeshStandardMaterial({ color: 0x9a8267, roughness: .8 }),
+    inside: new THREE.MeshStandardMaterial({ color: 0xf2d8ad, emissive: 0x4a2a12, emissiveIntensity: .25, roughness: .85 }),
+    gold: new THREE.MeshStandardMaterial({ color: 0xc69a4c, metalness: .75, roughness: .25 }),
+    green: new THREE.MeshStandardMaterial({ color: 0x304c32, roughness: .95 }),
+    black: new THREE.MeshStandardMaterial({ color: 0x16191a, roughness: .75 })
   };
-  const box=(parent,w,h,d,mat,x,y,z,cast=true) => {
-    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
-    m.position.set(x,y,z); m.castShadow=cast; m.receiveShadow=true; parent.add(m); return m;
+  const box = (parent, w, h, d, material, x, y, z, cast = true) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+    mesh.position.set(x, y, z); mesh.castShadow = cast; mesh.receiveShadow = true; parent.add(mesh); return mesh;
   };
-  const glassPanel=(parent,w,h,d,x,y,z) => box(parent,w,h,d,mats.glass,x,y,z,false);
-  const trim=(parent,w,h,d,x,y,z) => box(parent,w,h,d,mats.frame,x,y,z);
-  const plant=(parent,x,z,scale=1) => {
-    const pot=box(parent,.48*scale,.38*scale,.48*scale,mats.stone,x,.19*scale,z);
-    const bush=new THREE.Mesh(new THREE.SphereGeometry(.34*scale,12,10),mats.green);
-    bush.position.set(x,.55*scale,z); bush.scale.set(1,.85,1); bush.castShadow=true; parent.add(bush);
+  const sphere = (parent, x, y, z, scale, material) => {
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), material);
+    mesh.position.set(x, y, z); mesh.scale.setScalar(scale); mesh.castShadow = true; parent.add(mesh); return mesh;
+  };
+  const glass = (parent, w, h, x, y, z) => box(parent, w, h, .045, mat.glass, x, y, z, false);
+  const tree = (parent, x, z, scale = 1) => {
+    box(parent, .42 * scale, .5 * scale, .42 * scale, mat.stone, x, .25 * scale, z);
+    box(parent, .09 * scale, .8 * scale, .09 * scale, mat.wood, x, .85 * scale, z);
+    sphere(parent, x, 1.45 * scale, z, .72 * scale, mat.green);
   };
 
-  function makeBuilding(style) {
-    const root=new THREE.Group();
-    const isSecond=style===2;
-    const width=isSecond?7.0:6.5, depth=isSecond?5.2:5.0, floorH=2.65, baseY=.34;
-    const count=3;
-    box(root,9,.28,7.2,mats.stone,0,.05,0);
-    box(root,width+.5,.24,depth+.5,mats.dark,0,.31,0);
-    for(let f=0;f<count;f++){
-      const y=baseY+f*floorH;
-      const ground=f===0;
-      box(root,width,.18,depth, mats.concrete,0,y,0);
-      box(root,width,.12,depth,mats.pale,0,y+floorH-.08,0);
-      if(ground){
-        // Ground-floor showroom glazing and a recessed entrance.
-        box(root,width,.18,.18,mats.dark,0,y+floorH*.55,depth/2);
-        for(let i=0;i<5;i++){
-          const x=-width/2+.72+i*(width-1.44)/4;
-          glassPanel(root,.92,1.82,.045,x,y+1.05,depth/2+.015);
-          trim(root,.045,1.9,.07,x-.48,y+1.05,depth/2+.045);
-        }
-        box(root,1.15,2.15,.12,mats.dark,0,y+1.12,depth/2+.07);
-        glassPanel(root,.78,1.82,.04,0,y+1.1,depth/2+.15);
-        box(root,width,.13,.18,mats.dark,0,y+.12,depth/2);
-      } else {
-        // Warm interior volume behind the glass.
-        box(root,width-.22,floorH-.22,.10,mats.interior,0,y+floorH/2,-depth/2+.06,false);
-        for(let x=-width/2+.55;x<=width/2-.4;x+=1.05){
-          glassPanel(root,.92,1.82,.045,x,y+1.32,depth/2+.02);
-          trim(root,.055,1.95,.09,x-.49,y+1.32,depth/2+.045);
-          trim(root,.055,1.95,.09,x+.49,y+1.32,depth/2+.045);
-          trim(root,.98,.055,.09,x,y+.37,depth/2+.045);
-          trim(root,.98,.055,.09,x,y+2.26,depth/2+.045);
-          trim(root,.92,.045,.08,x,y+1.32,depth/2+.055);
-        }
-        // Side windows make the building read as a complete volume.
-        for(const side of [-1,1]){
-          for(let z=-depth/2+.65;z<=depth/2-.4;z+=1.15){
-            glassPanel(root,.045,1.65,.86,side*(width/2+.015),y+1.3,z);
-            trim(root,.09,1.78,.055,side*(width/2+.04),y+1.3,z-.46);
-          }
-        }
-        // Continuous glass balcony, metal top rail and vertical supports.
-        const balconyZ=depth/2+.72;
-        box(root,width+.22,.12,1.42,mats.concrete,0,y+.22,balconyZ);
-        glassPanel(root,width+.05,.92,.045,0,y+.83,depth/2+1.38);
-        trim(root,width+.12,.055,.075,0,y+1.3,depth/2+1.38);
-        for(let x=-width/2;x<=width/2+.01;x+=.65) trim(root,.025,.9,.055,x,y+.83,depth/2+1.38);
-        box(root,.12,.12,1.4,mats.dark,-width/2,y+.22,depth/2+.72);
-        box(root,.12,.12,1.4,mats.dark,width/2,y+.22,depth/2+.72);
-        if(isSecond && f===1){
-          // A deliberate open corner reveals the interior and the glazing system.
-          glassPanel(root,1.35,1.8,.04,width/2+.02,y+1.3,-.2);
-          box(root,.8,.05,.8,mats.gold,width/2-.65,y+.5,.1,false);
-        }
-        plant(root,-width/2+.55,depth/2+.72,.8);
-        plant(root,width/2-.55,depth/2+.72,.8);
+  function buildVilla(variant) {
+    const root = new THREE.Group();
+    const width = variant ? 8.2 : 7.4, depth = variant ? 6.2 : 6.8;
+    const levels = variant ? 2 : 2, h = 2.75;
+    // Ground, foundation and complete architectural volume.
+    box(root, 12, .24, 12, mat.stone, 0, -.13, 0);
+    box(root, width, .22, depth, mat.dark, 0, .08, 0);
+    box(root, width, h, depth, mat.wall, 0, 1.52, 0);
+    box(root, width, h, depth, variant ? mat.white : mat.wall, 0, 4.25, 0);
+    // Interior floors and ceiling slabs, with visible furnished room beyond the entry.
+    box(root, width - .18, .14, depth - .18, mat.floor, 0, .22, 0);
+    box(root, width - .18, .14, depth - .18, mat.floor, 0, 2.92, 0);
+    box(root, width - .18, .14, depth - .18, mat.floor, 0, 5.66, 0);
+    // Side and rear walls define an actual interior, not a facade-only shell.
+    for (const x of [-width / 2, width / 2]) box(root, .18, 5.45, depth, mat.white, x, 2.92, 0);
+    box(root, width, 5.45, .18, mat.white, 0, 2.92, -depth / 2);
+    // Front facade with large windows and a recessed central doorway.
+    const frontZ = depth / 2;
+    box(root, width, .22, .22, mat.dark, 0, 2.82, frontZ);
+    const doorWidth = 1.18, doorHeight = 2.22;
+    const doorX = .35;
+    // Front wall is split around the door opening and windows.
+    box(root, (width - doorWidth) / 2 - .08, 2.55, .2, mat.wall, -(width + doorWidth) / 4 + doorX / 2, 1.52, frontZ);
+    box(root, (width - doorWidth) / 2 - .08, 2.55, .2, mat.wall, (width + doorWidth) / 4 + doorX / 2, 1.52, frontZ);
+    box(root, doorWidth + .2, .22, .22, mat.white, doorX, 2.79, frontZ);
+    // Full-height front glazing panels.
+    for (const x of [-2.65, 2.55]) {
+      glass(root, 1.45, 1.95, x, 1.45, frontZ + .035);
+      box(root, .07, 2.05, .08, mat.dark, x - .74, 1.45, frontZ + .07);
+      box(root, .07, 2.05, .08, mat.dark, x + .74, 1.45, frontZ + .07);
+    }
+    // Upper-floor glazing and balcony.
+    for (const x of [-2.6, -.9, .9, 2.6]) {
+      glass(root, 1.25, 1.65, x, 4.2, frontZ + .035);
+      box(root, .055, 1.72, .08, mat.dark, x - .64, 4.2, frontZ + .07);
+      box(root, .055, 1.72, .08, mat.dark, x + .64, 4.2, frontZ + .07);
+    }
+    box(root, width - .7, .13, 1.2, mat.stone, 0, 3.12, frontZ + .62);
+    box(root, width - .7, .06, .07, mat.gold, 0, 4.0, frontZ + 1.18);
+    for (let x = -3.2; x <= 3.2; x += .48) box(root, .025, .86, .04, mat.dark, x, 3.56, frontZ + 1.18);
+    // Roof, parapet, side windows and exterior trim.
+    box(root, width + .3, .2, depth + .3, mat.dark, 0, 5.72, 0);
+    box(root, width + .12, .28, .18, mat.white, 0, 5.92, frontZ);
+    for (const side of [-1, 1]) {
+      for (const z of [-1.9, 0, 1.9]) {
+        const panel = new THREE.Mesh(new THREE.BoxGeometry(.05, 1.25, 1.05), mat.glass);
+        panel.position.set(side * (width / 2 + .025), 4.2, z); root.add(panel);
+        box(root, .09, 1.34, .07, mat.dark, side * (width / 2 + .05), 4.2, z - .55);
       }
-      // Corner columns and horizontal architectural bands.
-      for(const x of [-width/2+.1,width/2-.1]) for(const z of [-depth/2+.1,depth/2-.1])
-        box(root,.16,floorH-.1,.16,mats.dark,x,y+floorH/2,z);
-      box(root,width+.16,.1,.16,mats.gold,0,y+floorH-.15,depth/2+.05);
     }
-    // Roof parapet, canopy and restrained architectural lighting.
-    box(root,width+.32,.18,depth+.3,mats.dark,0,baseY+count*floorH+.02,0);
-    box(root,width+.12,.22,.42,mats.pale,0,baseY+count*floorH+.19,depth/2+.02);
-    for(let i=0;i<7;i++){
-      const x=-width/2+.45+i*(width-.9)/6;
-      const lamp=new THREE.Mesh(new THREE.BoxGeometry(.12,.035,.12),mats.gold);
-      lamp.position.set(x,baseY+count*floorH+.33,depth/2+.1); root.add(lamp);
+    // Living room furniture visible through the open door.
+    box(root, 2.1, .42, .82, mat.wood, -1.1, .55, -.85);
+    box(root, 2.0, .12, .76, mat.white, -1.1, .82, -.85);
+    box(root, .75, .38, .75, mat.dark, 1.55, .48, -.8);
+    box(root, 1.1, .08, .62, mat.gold, 0, .42, -2.0);
+    box(root, .08, 1.35, .08, mat.gold, -2.9, 1.0, -2.9);
+    box(root, .08, 1.35, .08, mat.gold, 2.9, 1.0, -2.9);
+    // Interior warm ceiling lamps.
+    for (const x of [-2, 0, 2]) {
+      const lamp = new THREE.PointLight(0xffc47a, 5, 6);
+      lamp.position.set(x, 2.55, -1.2); root.add(lamp);
     }
-    // Landscape plinth and approach.
-    box(root,2.5,.08,2.4,mats.stone,0,.19,depth/2+2.2);
-    for(const x of [-3.8,3.8]) plant(root,x,depth/2+2.2,1.25);
+    // Door leaf is attached to a real hinge pivot at the left edge.
+    const hinge = new THREE.Group();
+    hinge.position.set(doorX - doorWidth / 2, .34, frontZ + .12);
+    root.add(hinge);
+    box(hinge, doorWidth, doorHeight, .12, variant ? mat.dark : mat.wood, doorWidth / 2, doorHeight / 2, 0);
+    box(hinge, .045, doorHeight - .22, .035, mat.gold, doorWidth * .72, doorHeight / 2, .075);
+    box(hinge, .035, .14, .07, mat.gold, doorWidth - .13, 1.05, .1);
+    box(hinge, .035, .035, .035, mat.gold, doorWidth - .13, 1.05, .16);
+    // Door frame and threshold.
+    box(root, .1, doorHeight + .12, .16, mat.dark, doorX - doorWidth / 2 - .04, 1.45, frontZ + .13);
+    box(root, .1, doorHeight + .12, .16, mat.dark, doorX + doorWidth / 2 + .04, 1.45, frontZ + .13);
+    box(root, doorWidth + .22, .12, .2, mat.gold, doorX, .32, frontZ + .14);
+    // Entry path and garden.
+    box(root, 2.5, .08, 4.2, mat.stone, doorX, -.02, frontZ + 2.65);
+    tree(root, -4.5, 3.2, .9); tree(root, 4.4, 3.5, .9);
+    box(root, 1.4, .12, 1.1, mat.stone, -4.1, .02, -2.5);
+    root.userData.door = hinge;
+    root.userData.frontZ = frontZ;
+    root.userData.doorX = doorX;
+    root.userData.doorWidth = doorWidth;
     return root;
   }
 
-  const modelA=makeBuilding(1), modelB=makeBuilding(2);
-  scene.add(modelA,modelB); modelB.visible=false;
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x0b0a08,roughness:.95}));
-  ground.rotation.x=-Math.PI/2; ground.position.y=-.12; ground.receiveShadow=true; scene.add(ground);
-  const grid=new THREE.GridHelper(24,48,0x71552b,0x302719); grid.position.y=-.105; grid.material.transparent=true; grid.material.opacity=.16; scene.add(grid);
+  const villaA = buildVilla(0), villaB = buildVilla(1);
+  scene.add(villaA, villaB); villaB.visible = false;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x15130f, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -.27; ground.receiveShadow = true; scene.add(ground);
 
-  const kicker=document.getElementById('arch-kicker'), title=document.getElementById('arch-title');
-  const copy=document.getElementById('arch-copy'), status=document.getElementById('arch-status');
-  const hint=document.getElementById('arch-hint'), dot1=document.getElementById('arch-dot-1'), dot2=document.getElementById('arch-dot-2');
-  const explore=document.getElementById('arch-explore'), replay=document.getElementById('arch-replay');
-  let mode=0, started=performance.now(), userInteracted=false;
-  const startPos=new THREE.Vector3(8.8,6.2,10.5), targetPos=new THREE.Vector3(0,2.1,0);
-  function showInteractive(){
-    if(mode===1)return;
-    mode=1; modelA.visible=false; modelB.visible=true; controls.enabled=true;
-    camera.position.set(9.4,6.5,10.8); controls.target.set(0,2.15,0); controls.update();
-    kicker.textContent='MODEL 02 · ETKİLEŞİMLİ KEŞİF';
-    title.textContent='Detayları Yakından Görün';
-    copy.textContent='Yapının çevresinde dolaşın, cam cepheyi ve balkonları farklı açılardan inceleyin.';
-    status.textContent='360° ETKİLEŞİMLİ';
-    hint.textContent='Sürükleyin: döndürün · İki parmak / tekerlek: yakınlaştırın';
+  const $ = id => document.getElementById(id);
+  const kicker = $('arch-kicker'), title = $('arch-title'), copy = $('arch-copy');
+  const status = $('arch-status'), hint = $('arch-hint'), enter = $('arch-enter');
+  const explore = $('arch-explore'), replay = $('arch-replay'), doorButton = $('arch-door');
+  const dot1 = $('arch-dot-1'), dot2 = $('arch-dot-2');
+  let mode = 'outside', activeVilla = villaA, doorOpen = false, transition = null;
+  const outsidePos = new THREE.Vector3(9.6, 6.3, 12.8);
+  const outsideTarget = new THREE.Vector3(0, 2.45, .3);
+  camera.position.copy(outsidePos); controls.target.copy(outsideTarget);
+
+  function setCopy(k, t, c, st, h) {
+    kicker.textContent = k; title.textContent = t; copy.textContent = c;
+    status.textContent = st; hint.textContent = h;
+  }
+  function animateCamera(toPos, toTarget, duration, done) {
+    transition = { start: performance.now(), duration, fromPos: camera.position.clone(), toPos: toPos.clone(), fromTarget: controls.target.clone(), toTarget: toTarget.clone(), done };
+  }
+  function setDoor(open) {
+    doorOpen = open;
+    activeVilla.userData.door.rotation.y = open ? Math.PI * .52 : 0;
+    doorButton.hidden = false;
+    doorButton.textContent = open ? 'KAPIYI KAPAT' : 'KAPIYI AÇ';
+  }
+  function outside() {
+    mode = 'outside'; controls.enabled = false; activeVilla.userData.door.rotation.y = 0; doorOpen = false;
+    doorButton.hidden = true; enter.hidden = false;
+    setCopy('VİLLA 01 · DIŞ GÖRÜNÜŞ', 'KARACA Villa', 'Dışarıdan inceleyin; giriş kapısı açıldığında kamerayla evin içine geçin.', 'VİLLA SUNUMU', 'Kapıdan içeri girmek için düğmeye basın');
+    animateCamera(outsidePos, outsideTarget, 850);
+    dot1.classList.add('active'); dot2.classList.remove('active');
+  }
+  function enterVilla() {
+    if (mode !== 'outside') return;
+    mode = 'entering'; enter.hidden = true; setCopy('VİLLA 01 · GİRİŞ', 'Kapı Açılıyor', 'Kamera gerçek giriş kapısına yaklaşıyor…', 'GİRİŞ', 'Kapı açılıyor');
+    setDoor(true);
+    const z = activeVilla.userData.frontZ;
+    const x = activeVilla.userData.doorX;
+    animateCamera(new THREE.Vector3(x, 1.65, z - 1.45), new THREE.Vector3(x, 1.55, z - 3.2), 2100, () => {
+      mode = 'inside';
+      setCopy('VİLLA 01 · İÇ MEKÂN', 'Villanın İçindesiniz', 'Artık pencere değil, giriş kapısından içeri girdiniz. Kamerayı sürükleyerek salonu keşfedin.', 'İÇERİDESİNİZ', 'Sürükleyin: içeriyi keşfedin · Kapı düğmesiyle açıp kapatın');
+      controls.enabled = true; controls.target.set(x, 1.55, z - 1.7);
+      controls.minDistance = 1.0; controls.maxDistance = 8;
+      doorButton.hidden = false; doorButton.textContent = 'KAPIYI KAPAT';
+    });
+  }
+  function secondVilla() {
+    mode = 'second'; activeVilla = villaB; villaA.visible = false; villaB.visible = true;
+    controls.enabled = true; controls.minDistance = 5; controls.maxDistance = 20;
+    controls.target.set(0, 2.5, 0); camera.position.set(10, 7, 12);
+    doorButton.hidden = false; doorButton.textContent = 'KAPIYI AÇ';
+    enter.hidden = true;
+    setCopy('VİLLA 02 · SERBEST KEŞİF', 'İkinci Villa', 'Farklı cephe ve mimari detayları 360 derece döndürerek inceleyin.', '360° KEŞİF', 'Sürükleyin: döndürün · Yakınlaştırın: iki parmak veya tekerlek');
     dot1.classList.remove('active'); dot2.classList.add('active');
-    explore.textContent='MODELİ YENİDEN GÖSTER ↻';
   }
-  function replayShow(){
-    mode=0; started=performance.now(); modelA.visible=true; modelB.visible=false; controls.enabled=false;
-    camera.position.copy(startPos); controls.target.copy(targetPos); controls.update();
-    kicker.textContent='MODEL 01 · SİNEMATİK SUNUM';
-    title.textContent='Modern Yaşam';
-    copy.textContent='Cam, alüminyum ve mimari detayların üç katlı bir yapıda buluşması.';
-    status.textContent='OTOMATİK SUNUM';
-    hint.textContent='Sinematik sunum otomatik başlar';
-    dot2.classList.remove('active'); dot1.classList.add('active');
-    explore.textContent='İKİNCİ MODELİ KEŞFET →';
+  function firstVilla() {
+    villaA.visible = true; villaB.visible = false; activeVilla = villaA; outside();
   }
-  explore.addEventListener('click',()=>mode===0?showInteractive():replayShow());
-  replay.addEventListener('click',replayShow);
-  controls.addEventListener('start',()=>{userInteracted=true;});
-  canvas.addEventListener('pointerdown',()=>{if(mode===0)showInteractive();},{passive:true});
+  enter.addEventListener('click', enterVilla);
+  replay.addEventListener('click', firstVilla);
+  explore.addEventListener('click', secondVilla);
+  doorButton.addEventListener('click', () => {
+    if (mode === 'second') { setDoor(!doorOpen); return; }
+    setDoor(!doorOpen);
+  });
+  canvas.addEventListener('pointerdown', () => {
+    if (mode === 'outside') enterVilla();
+  }, { once: false });
 
-  const clock=new THREE.Clock();
-  function resize(){
-    const w=frame.clientWidth,h=frame.clientHeight;
-    if(!w||!h)return;
-    renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
-  }
-  const ro=new ResizeObserver(resize); ro.observe(frame); resize();
-  let raf=0;
-  function render(now){
-    raf=requestAnimationFrame(render);
-    if(document.hidden)return;
-    const elapsed=(now-started)/1000;
-    if(mode===0){
-      const orbit=elapsed*.19;
-      const radius=12.4-elapsed*.08;
-      camera.position.set(Math.sin(orbit)*radius,5.0+Math.sin(elapsed*.35)*.45,Math.cos(orbit)*radius);
-      controls.target.set(0,2.1,0); camera.lookAt(controls.target);
-      if(elapsed>9.5)showInteractive();
-    } else {
+  const resize = () => {
+    const w = frame.clientWidth, h = frame.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  };
+  const ro = new ResizeObserver(resize); ro.observe(frame); resize();
+  let raf = 0;
+  function render(now) {
+    raf = requestAnimationFrame(render);
+    if (document.hidden) return;
+    if (transition) {
+      const tr = transition, raw = Math.min(1, (now - tr.start) / tr.duration);
+      const t = raw * raw * (3 - 2 * raw);
+      camera.position.lerpVectors(tr.fromPos, tr.toPos, t);
+      controls.target.lerpVectors(tr.fromTarget, tr.toTarget, t);
+      camera.lookAt(controls.target);
+      if (raw >= 1) { transition = null; if (tr.done) tr.done(); }
+    } else if (controls.enabled) {
       controls.update();
+    } else {
+      camera.lookAt(controls.target);
     }
-    renderer.render(scene,camera);
+    renderer.render(scene, camera);
   }
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)clock.getDelta();});
-  raf=requestAnimationFrame(render);
+  raf = requestAnimationFrame(render);
+  window.addEventListener('beforeunload', () => { cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); renderer.dispose(); });
+})();
+</script>render);
   window.addEventListener('beforeunload',()=>{cancelAnimationFrame(raf);ro.disconnect();controls.dispose();renderer.dispose();});
 })();
 </script>
