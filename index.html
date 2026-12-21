@@ -288,6 +288,7 @@ footer .fl{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margi
       <div class="arch-controls">
         <button class="arch-btn" id="arch-replay" type="button">DIŞ GÖRÜNÜŞE DÖN</button>
         <button class="arch-btn primary" id="arch-enter" type="button">VİLLAYA GİR · KAPIYI AÇ</button>
+        <button class="arch-btn primary" id="arch-exit" type="button" hidden>VİLLADAN ÇIK · KAPIYA YÜRÜ</button>
         <button class="arch-btn" id="arch-explore" type="button">İKİNCİ VİLLA</button>
         <button class="arch-btn" id="arch-door" type="button" hidden>KAPIYI KAPAT</button>
       </div>
@@ -1016,7 +1017,7 @@ const OrbitControls = controlsModule.OrbitControls;
   const $ = id => document.getElementById(id);
   const kicker = $('arch-kicker'), title = $('arch-title'), copy = $('arch-copy');
   const status = $('arch-status'), hint = $('arch-hint'), enter = $('arch-enter');
-  const explore = $('arch-explore'), replay = $('arch-replay'), doorButton = $('arch-door');
+  const explore = $('arch-explore'), replay = $('arch-replay'), doorButton = $('arch-door'), exitButton = $('arch-exit');
   const dot1 = $('arch-dot-1'), dot2 = $('arch-dot-2');
   let mode = 'outside', activeVilla = villaA, doorOpen = false, transition = null;
   const outsidePos = new THREE.Vector3(9.6, 6.3, 12.8);
@@ -1038,14 +1039,16 @@ const OrbitControls = controlsModule.OrbitControls;
   }
   function outside() {
     mode = 'outside'; controls.enabled = false; activeVilla.userData.door.rotation.y = 0; doorOpen = false;
-    doorButton.hidden = true; enter.hidden = false;
+    doorButton.hidden = true; exitButton.hidden = true; enter.hidden = false;
+    controls.minDistance = 2.3; controls.maxDistance = 22;
+    controls.target.copy(outsideTarget);
     setCopy('VİLLA 01 · DIŞ GÖRÜNÜŞ', 'KARACA Villa', 'Dışarıdan inceleyin; giriş kapısı açıldığında kamerayla evin içine geçin.', 'VİLLA SUNUMU', 'Kapıdan içeri girmek için düğmeye basın');
     animateCamera(outsidePos, outsideTarget, 850);
     dot1.classList.add('active'); dot2.classList.remove('active');
   }
   function enterVilla() {
     if (mode !== 'outside') return;
-    mode = 'entering'; enter.hidden = true; setCopy('VİLLA 01 · GİRİŞ', 'Kapı Açılıyor', 'Kamera gerçek giriş kapısına yaklaşıyor…', 'GİRİŞ', 'Kapı açılıyor');
+    mode = 'entering'; enter.hidden = true; exitButton.hidden = true; setCopy('VİLLA 01 · GİRİŞ', 'Kapı Açılıyor', 'Kamera gerçek giriş kapısına yaklaşıyor…', 'GİRİŞ', 'Kapı açılıyor');
     setDoor(true);
     const z = activeVilla.userData.frontZ;
     const x = activeVilla.userData.doorX;
@@ -1055,6 +1058,18 @@ const OrbitControls = controlsModule.OrbitControls;
       controls.enabled = true; controls.target.set(x, 1.55, z - 1.7);
       controls.minDistance = 1.0; controls.maxDistance = 8;
       doorButton.hidden = false; doorButton.textContent = 'KAPIYI KAPAT';
+      exitButton.hidden = false;
+    });
+  }
+  function exitVilla() {
+    if (mode !== 'inside') return;
+    mode = 'exiting'; controls.enabled = false; exitButton.hidden = true;
+    setCopy('VİLLA 01 · ÇIKIŞ', 'Dışarı Çıkıyorsunuz', 'Kamera açık giriş kapısından geçerek bahçeye dönüyor…', 'ÇIKIŞ', 'Kapıdan dışarı çıkılıyor');
+    const z = activeVilla.userData.frontZ;
+    const x = activeVilla.userData.doorX;
+    activeVilla.userData.door.rotation.y = Math.PI * .52;
+    animateCamera(new THREE.Vector3(x, 1.65, z + 2.7), new THREE.Vector3(x, 1.55, z + 4.4), 2100, () => {
+      outside();
     });
   }
   function secondVilla() {
@@ -1062,7 +1077,7 @@ const OrbitControls = controlsModule.OrbitControls;
     controls.enabled = true; controls.minDistance = 5; controls.maxDistance = 20;
     controls.target.set(0, 2.5, 0); camera.position.set(10, 7, 12);
     doorButton.hidden = false; doorButton.textContent = 'KAPIYI AÇ';
-    enter.hidden = true;
+    enter.hidden = true; exitButton.hidden = true;
     setCopy('VİLLA 02 · SERBEST KEŞİF', 'İkinci Villa', 'Farklı cephe ve mimari detayları 360 derece döndürerek inceleyin.', '360° KEŞİF', 'Sürükleyin: döndürün · Yakınlaştırın: iki parmak veya tekerlek');
     dot1.classList.remove('active'); dot2.classList.add('active');
   }
@@ -1070,6 +1085,7 @@ const OrbitControls = controlsModule.OrbitControls;
     villaA.visible = true; villaB.visible = false; activeVilla = villaA; outside();
   }
   enter.addEventListener('click', enterVilla);
+  exitButton.addEventListener('click', exitVilla);
   replay.addEventListener('click', firstVilla);
   explore.addEventListener('click', secondVilla);
   doorButton.addEventListener('click', () => {
