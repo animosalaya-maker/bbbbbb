@@ -198,6 +198,14 @@ footer .fl{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margi
 @media(max-width:600px){.arch-showcase{padding:58px 0}.arch-frame{height:490px;border-radius:16px}.arch-hint{display:none}.arch-meta p{max-width:220px}.arch-controls{bottom:12px}.arch-btn{padding:9px 12px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.arch-dots span{transition:none}}
 
+
+/* Real filmed villa tour embed */
+.karaca-real-video{position:relative;overflow:hidden;min-height:0;aspect-ratio:16/9;background:#050505;border:1px solid rgba(218,174,83,.42);border-radius:22px}
+.karaca-video-wrap{position:absolute;inset:0}
+.karaca-video-wrap iframe{display:block;width:100%;height:100%;border:0}
+.karaca-real-video .arch-meta{pointer-events:none;text-shadow:0 2px 12px #000}
+.karaca-real-video .arch-status{z-index:2;display:inline-flex;text-decoration:none}
+@media(max-width:700px){.karaca-real-video{aspect-ratio:9/16;max-height:78vh}.karaca-real-video .arch-meta{max-width:85%}}
 </style>
 </head>
 <body>
@@ -275,23 +283,22 @@ footer .fl{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margi
       <p>Önce modern villayı dışarıdan görün, ardından kapısı açıldığında kamerayla içeri girin. İkinci villayı da serbestçe keşfedin.</p>
       <svg class="orn" viewBox="0 0 150 14"><path d="M0 7h58M92 7h58" stroke="url(#gg)" stroke-width="1.5"/><path d="M75 1l6 6-6 6-6-6z" fill="url(#gg)"/></svg>
     </div>
-    <div class="arch-frame" id="arch-frame">
-      <canvas id="arch-canvas" aria-label="Üç katlı modern yapının 3D mimari sunumu"></canvas>
-      <div class="arch-vignette"></div>
+    <div class="arch-frame karaca-real-video" id="arch-frame">
+      <div class="karaca-video-wrap">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/jO8HG33oXOQ?rel=0&modestbranding=1"
+          title="Real luxury villa interior walkthrough by Spazio"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
       <div class="arch-meta">
-        <div class="eyebrow" id="arch-kicker">VİLLA 01 · DIŞ GÖRÜNÜŞ</div>
-        <h3 id="arch-title">KARACA Villa</h3>
-        <p id="arch-copy">Kapısı açılan, iç mekânı keşfedilebilen modern villa.</p>
+        <div class="eyebrow">GERÇEK VİLLA ÇEKİMİ · İÇ MEKÂN TURU</div>
+        <h3>Modern Luxury Villa</h3>
+        <p>Gerçek kamera çekimi: salon, yemek alanı, merdiven, mutfak ve çalışma odası.</p>
       </div>
-      <div class="arch-status" id="arch-status">VİLLA SUNUMU</div>
-      <div class="arch-hint" id="arch-hint">Kapıdan içeri girmek için düğmeye basın</div>
-      <div class="arch-controls">
-        <button class="arch-btn" id="arch-replay" type="button">DIŞ GÖRÜNÜŞE DÖN</button>
-        <button class="arch-btn primary" id="arch-enter" type="button">VİLLAYA GİR · KAPIYI AÇ</button>
-        <button class="arch-btn primary" id="arch-exit" type="button" hidden>VİLLADAN ÇIK · KAPIYA YÜRÜ</button>
-        <button class="arch-btn" id="arch-explore" type="button">İKİNCİ VİLLA</button>
-        <button class="arch-btn" id="arch-door" type="button" hidden>KAPIYI KAPAT</button>
-      </div>
+      <a class="arch-status" href="https://www.youtube.com/watch?v=jO8HG33oXOQ" target="_blank" rel="noopener noreferrer">VİDEOYU YOUTUBE'DA AÇ</a>
     </div>
     <div class="arch-dots" aria-hidden="true"><span class="active" id="arch-dot-1"></span><span id="arch-dot-2"></span></div>
   </div>
@@ -840,350 +847,7 @@ if (renderer) {
   requestAnimationFrame(frameLoop);
 }
 </script>
-<script type="module">
-const archStatus = document.getElementById('arch-status');
-const archFrame = document.getElementById('arch-frame');
-const showArchError = (message) => {
-  if (archStatus) {
-    archStatus.textContent = message;
-    archStatus.style.cssText += ';display:block!important;color:#f5d98c;background:rgba(10,9,7,.88);padding:12px 16px;border:1px solid rgba(226,180,74,.5);border-radius:10px;max-width:90%;white-space:normal;z-index:10';
-  }
-};
-Promise.all([
-  import('https://esm.sh/three@0.170.0'),
-  import('https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js')
-]).then(([THREE, controlsModule]) => {
-const OrbitControls = controlsModule.OrbitControls;
-(() => {
-  const frame = document.getElementById('arch-frame');
-  const canvas = document.getElementById('arch-canvas');
-  if (!frame || !canvas) return;
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  } catch (error) {
-    const status = document.getElementById('arch-status');
-    if (status) status.textContent = '3D WEBGL DESTEKLENMİYOR';
-    return;
-  }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x11100e);
-  scene.fog = new THREE.Fog(0x11100e, 23, 48);
-  const camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
-  const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true;
-  controls.dampingFactor = .07;
-  controls.enablePan = false;
-  controls.minDistance = 2.3;
-  controls.maxDistance = 22;
-  controls.maxPolarAngle = Math.PI * .49;
-  controls.enabled = false;
-
-  scene.add(new THREE.HemisphereLight(0xeaf1ff, 0x51402a, 2.0));
-  const sun = new THREE.DirectionalLight(0xffe4bf, 3.0);
-  sun.position.set(-7, 12, 9); sun.castShadow = true;
-  sun.shadow.mapSize.set(1536, 1536);
-  sun.shadow.camera.left = -15; sun.shadow.camera.right = 15;
-  sun.shadow.camera.top = 15; sun.shadow.camera.bottom = -15;
-  scene.add(sun);
-  const fill = new THREE.DirectionalLight(0x9db8d2, 1.1);
-  fill.position.set(8, 7, -8); scene.add(fill);
-
-  const mat = {
-    wall: new THREE.MeshStandardMaterial({ color: 0xd8d1c4, roughness: .82 }),
-    white: new THREE.MeshStandardMaterial({ color: 0xf0ece4, roughness: .68 }),
-    stone: new THREE.MeshStandardMaterial({ color: 0x77736b, roughness: .92 }),
-    dark: new THREE.MeshStandardMaterial({ color: 0x292d30, metalness: .68, roughness: .3 }),
-    wood: new THREE.MeshStandardMaterial({ color: 0x684226, roughness: .62 }),
-    glass: new THREE.MeshPhysicalMaterial({ color: 0x9fc7d7, roughness: .12, metalness: .08, transparent: true, opacity: .34, transmission: .25, thickness: .08, side: THREE.DoubleSide, depthWrite: false }),
-    floor: new THREE.MeshStandardMaterial({ color: 0x9a8267, roughness: .8 }),
-    inside: new THREE.MeshStandardMaterial({ color: 0xf2d8ad, emissive: 0x4a2a12, emissiveIntensity: .25, roughness: .85 }),
-    gold: new THREE.MeshStandardMaterial({ color: 0xc69a4c, metalness: .75, roughness: .25 }),
-    green: new THREE.MeshStandardMaterial({ color: 0x304c32, roughness: .95 }),
-    black: new THREE.MeshStandardMaterial({ color: 0x16191a, roughness: .75 })
-  };
-  const box = (parent, w, h, d, material, x, y, z, cast = true) => {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
-    mesh.position.set(x, y, z); mesh.castShadow = cast; mesh.receiveShadow = true; parent.add(mesh); return mesh;
-  };
-  const sphere = (parent, x, y, z, scale, material) => {
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), material);
-    mesh.position.set(x, y, z); mesh.scale.setScalar(scale); mesh.castShadow = true; parent.add(mesh); return mesh;
-  };
-  const glass = (parent, w, h, x, y, z) => box(parent, w, h, .045, mat.glass, x, y, z, false);
-  const tree = (parent, x, z, scale = 1) => {
-    box(parent, .42 * scale, .5 * scale, .42 * scale, mat.stone, x, .25 * scale, z);
-    box(parent, .09 * scale, .8 * scale, .09 * scale, mat.wood, x, .85 * scale, z);
-    sphere(parent, x, 1.45 * scale, z, .72 * scale, mat.green);
-  };
-
-  function buildVilla(variant) {
-    const root = new THREE.Group();
-    const width = variant ? 8.2 : 7.4, depth = variant ? 6.2 : 6.8;
-    const levels = variant ? 2 : 2, h = 2.75;
-    // Ground, foundation and complete architectural volume.
-    box(root, 12, .24, 12, mat.stone, 0, -.13, 0);
-    box(root, width, .22, depth, mat.dark, 0, .08, 0);
-    box(root, width, h, depth, mat.wall, 0, 1.52, 0);
-    box(root, width, h, depth, variant ? mat.white : mat.wall, 0, 4.25, 0);
-    // Interior floors and ceiling slabs, with visible furnished room beyond the entry.
-    box(root, width - .18, .14, depth - .18, mat.floor, 0, .22, 0);
-    box(root, width - .18, .14, depth - .18, mat.floor, 0, 2.92, 0);
-    box(root, width - .18, .14, depth - .18, mat.floor, 0, 5.66, 0);
-    // Side and rear walls define an actual interior, not a facade-only shell.
-    for (const x of [-width / 2, width / 2]) box(root, .18, 5.45, depth, mat.white, x, 2.92, 0);
-    box(root, width, 5.45, .18, mat.white, 0, 2.92, -depth / 2);
-    // Front facade with large windows and a recessed central doorway.
-    const frontZ = depth / 2;
-    box(root, width, .22, .22, mat.dark, 0, 2.82, frontZ);
-    const doorWidth = 1.18, doorHeight = 2.22;
-    const doorX = .35;
-    // Front wall is split around the door opening and windows.
-    box(root, (width - doorWidth) / 2 - .08, 2.55, .2, mat.wall, -(width + doorWidth) / 4 + doorX / 2, 1.52, frontZ);
-    box(root, (width - doorWidth) / 2 - .08, 2.55, .2, mat.wall, (width + doorWidth) / 4 + doorX / 2, 1.52, frontZ);
-    box(root, doorWidth + .2, .22, .22, mat.white, doorX, 2.79, frontZ);
-    // Full-height front glazing panels.
-    for (const x of [-2.65, 2.55]) {
-      glass(root, 1.45, 1.95, x, 1.45, frontZ + .035);
-      box(root, .07, 2.05, .08, mat.dark, x - .74, 1.45, frontZ + .07);
-      box(root, .07, 2.05, .08, mat.dark, x + .74, 1.45, frontZ + .07);
-    }
-    // Upper-floor glazing and balcony.
-    for (const x of [-2.6, -.9, .9, 2.6]) {
-      glass(root, 1.25, 1.65, x, 4.2, frontZ + .035);
-      box(root, .055, 1.72, .08, mat.dark, x - .64, 4.2, frontZ + .07);
-      box(root, .055, 1.72, .08, mat.dark, x + .64, 4.2, frontZ + .07);
-    }
-    box(root, width - .7, .13, 1.2, mat.stone, 0, 3.12, frontZ + .62);
-    box(root, width - .7, .06, .07, mat.gold, 0, 4.0, frontZ + 1.18);
-    for (let x = -3.2; x <= 3.2; x += .48) box(root, .025, .86, .04, mat.dark, x, 3.56, frontZ + 1.18);
-    // Roof, parapet, side windows and exterior trim.
-    box(root, width + .3, .2, depth + .3, mat.dark, 0, 5.72, 0);
-    box(root, width + .12, .28, .18, mat.white, 0, 5.92, frontZ);
-    for (const side of [-1, 1]) {
-      for (const z of [-1.9, 0, 1.9]) {
-        const panel = new THREE.Mesh(new THREE.BoxGeometry(.05, 1.25, 1.05), mat.glass);
-        panel.position.set(side * (width / 2 + .025), 4.2, z); root.add(panel);
-        box(root, .09, 1.34, .07, mat.dark, side * (width / 2 + .05), 4.2, z - .55);
-      }
-    }
-    // Photorealistic-style furnished living room: layered sofa, cushions and rug.
-    const fabric = new THREE.MeshStandardMaterial({ color: variant ? 0x77766f : 0xb7aa98, roughness: .96 });
-    const fabricLight = new THREE.MeshStandardMaterial({ color: 0xd5c8b5, roughness: .98 });
-    const leather = new THREE.MeshStandardMaterial({ color: 0x49352a, roughness: .78 });
-    const screen = new THREE.MeshStandardMaterial({ color: 0x080b10, metalness: .22, roughness: .12, emissive: 0x101b29, emissiveIntensity: .28 });
-    const ceramic = new THREE.MeshStandardMaterial({ color: 0xe5e0d5, roughness: .24 });
-    const rug = new THREE.MeshStandardMaterial({ color: variant ? 0x77715e : 0x9b8870, roughness: 1 });
-    // Main seating area.
-    box(root, 3.25, .07, 2.15, rug, -.95, .31, -.25);
-    box(root, 2.55, .22, .86, mat.wood, -1.45, .47, -.55);
-    box(root, 2.5, .34, .78, fabric, -1.45, .76, -.55);
-    box(root, 2.55, .92, .25, fabric, -1.45, 1.12, -.94);
-    box(root, .24, .65, .86, fabric, -2.72, .86, -.55);
-    box(root, .24, .65, .86, fabric, -.18, .86, -.55);
-    for (const x of [-2.18,-1.45,-.72]) {
-      box(root, .66, .13, .63, fabricLight, x, .99, -.49);
-      box(root, .5, .34, .12, variant ? leather : fabricLight, x, 1.23, -.84);
-    }
-    for (const x of [-2.48,-.42]) for (const z of [-.86,-.22]) box(root,.1,.16,.1,mat.dark,x,.35,z);
-    // Coffee table with a stone top, timber legs and small decor.
-    box(root, 1.42, .12, .76, ceramic, -.75, .58, .72);
-    for (const x of [-1.35,-.15]) for (const z of [.45,.99]) box(root,.07,.48,.07,mat.dark,x,.34,z);
-    box(root, .26, .12, .2, mat.gold, -.85, .7, .72);
-    sphere(root, -.85, .82, .72, .12, mat.green);
-    // Media wall and large flat-screen TV facing the entrance.
-    box(root, 2.75, 2.15, .12, variant ? mat.dark : mat.wood, .9, 1.35, -3.18);
-    box(root, 2.12, 1.22, .1, mat.black, .9, 1.62, -3.08);
-    box(root, 2.02, 1.12, .025, screen, .9, 1.62, -3.015, false);
-    box(root, 2.55, .16, .48, mat.wood, .9, .48, -2.86);
-    for (const x of [-.1,1.9]) box(root,.06,.38,.06,mat.gold,x,.22,-2.86);
-    // Dining table and four individual chairs on the right side.
-    box(root, 1.65, .12, 1.05, mat.wood, 2.15, .88, -1.35);
-    for (const x of [1.48,2.82]) for (const z of [-1.72,-.98]) {
-      box(root,.09,.62,.09,mat.dark,x,.48,z);
-      box(root,.48,.12,.48,fabricLight,x,.68,z);
-      box(root,.46,.58,.1,leather,x,.96,z-.2);
-    }
-    // Kitchen island, cabinets, sink and tap along the rear-right wall.
-    box(root, 2.0, .72, .62, mat.white, 2.65, .72, -2.75);
-    box(root, 2.08, .09, .7, ceramic, 2.65, 1.12, -2.75);
-    box(root, .62, .025, .38, mat.dark, 2.15, 1.18, -2.75);
-    box(root, .035, .34, .035, mat.dark, 2.15, 1.34, -2.9);
-    for (const x of [2.05,2.65,3.25]) box(root,.48,.58,.035,mat.wood,x,.72,-2.42);
-    // Compact work desk, monitor, keyboard and office chair by the left wall.
-    box(root, 1.35, .1, .62, mat.wood, -2.75, .82, -2.2);
-    for (const x of [-3.3,-2.2]) for (const z of [-2.42,-1.98]) box(root,.055,.78,.055,mat.dark,x,.4,z);
-    box(root, .72, .48, .045, mat.black, -2.75, 1.13, -2.39);
-    box(root, .66, .38, .018, screen, -2.75, 1.13, -2.36, false);
-    box(root, .48, .025, .22, mat.dark, -2.75, .89, -1.98);
-    box(root, .48, .12, .46, leather, -2.75, .58, -1.15);
-    box(root, .48, .58, .12, leather, -2.75, .9, -1.36);
-    box(root, .08, .48, .08, mat.dark, -2.75, .3, -1.15);
-    // Floor-to-ceiling curtains and indoor plants soften the room.
-    for (const x of [-3.0,3.0]) {
-      box(root,.16,2.25,.22,fabricLight,x,1.35,3.12);
-      box(root,.12,2.25,.22,fabric,x+.18,1.35,3.12);
-    }
-    for (const x of [-3.0,3.25]) {
-      box(root,.42,.42,.42,mat.stone,x,.45,1.0);
-      box(root,.08,.85,.08,mat.wood,x,.95,1.0);
-      sphere(root,x,1.55,1.0,.42,mat.green);
-    }
-    // Warm layered ceiling lights and soft room illumination.
-    for (const x of [-2, 0, 2]) {
-      const lamp = new THREE.PointLight(0xffc47a, 5, 7);
-      lamp.position.set(x, 2.55, -1.2); root.add(lamp);
-      box(root,.32,.055,.32,mat.gold,x,2.78,-1.2);
-    }
-    // Door leaf is attached to a real hinge pivot at the left edge.
-    const hinge = new THREE.Group();
-    hinge.position.set(doorX - doorWidth / 2, .34, frontZ + .12);
-    root.add(hinge);
-    box(hinge, doorWidth, doorHeight, .12, variant ? mat.dark : mat.wood, doorWidth / 2, doorHeight / 2, 0);
-    box(hinge, .045, doorHeight - .22, .035, mat.gold, doorWidth * .72, doorHeight / 2, .075);
-    box(hinge, .035, .14, .07, mat.gold, doorWidth - .13, 1.05, .1);
-    box(hinge, .035, .035, .035, mat.gold, doorWidth - .13, 1.05, .16);
-    // Door frame and threshold.
-    box(root, .1, doorHeight + .12, .16, mat.dark, doorX - doorWidth / 2 - .04, 1.45, frontZ + .13);
-    box(root, .1, doorHeight + .12, .16, mat.dark, doorX + doorWidth / 2 + .04, 1.45, frontZ + .13);
-    box(root, doorWidth + .22, .12, .2, mat.gold, doorX, .32, frontZ + .14);
-    // Entry path and garden.
-    box(root, 2.5, .08, 4.2, mat.stone, doorX, -.02, frontZ + 2.65);
-    tree(root, -4.5, 3.2, .9); tree(root, 4.4, 3.5, .9);
-    box(root, 1.4, .12, 1.1, mat.stone, -4.1, .02, -2.5);
-    root.userData.door = hinge;
-    root.userData.frontZ = frontZ;
-    root.userData.doorX = doorX;
-    root.userData.doorWidth = doorWidth;
-    return root;
-  }
-
-  const villaA = buildVilla(0), villaB = buildVilla(1);
-  scene.add(villaA, villaB); villaB.visible = false;
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x15130f, roughness: 1 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.y = -.27; ground.receiveShadow = true; scene.add(ground);
-
-  const $ = id => document.getElementById(id);
-  const kicker = $('arch-kicker'), title = $('arch-title'), copy = $('arch-copy');
-  const status = $('arch-status'), hint = $('arch-hint'), enter = $('arch-enter');
-  const explore = $('arch-explore'), replay = $('arch-replay'), doorButton = $('arch-door'), exitButton = $('arch-exit');
-  const dot1 = $('arch-dot-1'), dot2 = $('arch-dot-2');
-  let mode = 'outside', activeVilla = villaA, doorOpen = false, transition = null;
-  const outsidePos = new THREE.Vector3(9.6, 6.3, 12.8);
-  const outsideTarget = new THREE.Vector3(0, 2.45, .3);
-  camera.position.copy(outsidePos); controls.target.copy(outsideTarget);
-
-  function setCopy(k, t, c, st, h) {
-    kicker.textContent = k; title.textContent = t; copy.textContent = c;
-    status.textContent = st; hint.textContent = h;
-  }
-  function animateCamera(toPos, toTarget, duration, done) {
-    transition = { start: performance.now(), duration, fromPos: camera.position.clone(), toPos: toPos.clone(), fromTarget: controls.target.clone(), toTarget: toTarget.clone(), done };
-  }
-  function setDoor(open) {
-    doorOpen = open;
-    activeVilla.userData.door.rotation.y = open ? Math.PI * .52 : 0;
-    doorButton.hidden = false;
-    doorButton.textContent = open ? 'KAPIYI KAPAT' : 'KAPIYI AÇ';
-  }
-  function outside() {
-    mode = 'outside'; controls.enabled = false; activeVilla.userData.door.rotation.y = 0; doorOpen = false;
-    doorButton.hidden = true; exitButton.hidden = true; enter.hidden = false;
-    controls.minDistance = 2.3; controls.maxDistance = 22;
-    controls.target.copy(outsideTarget);
-    setCopy('VİLLA 01 · DIŞ GÖRÜNÜŞ', 'KARACA Villa', 'Dışarıdan inceleyin; giriş kapısı açıldığında kamerayla evin içine geçin.', 'VİLLA SUNUMU', 'Kapıdan içeri girmek için düğmeye basın');
-    animateCamera(outsidePos, outsideTarget, 850);
-    dot1.classList.add('active'); dot2.classList.remove('active');
-  }
-  function enterVilla() {
-    if (mode !== 'outside') return;
-    mode = 'entering'; enter.hidden = true; exitButton.hidden = true; setCopy('VİLLA 01 · GİRİŞ', 'Kapı Açılıyor', 'Kamera gerçek giriş kapısına yaklaşıyor…', 'GİRİŞ', 'Kapı açılıyor');
-    setDoor(true);
-    const z = activeVilla.userData.frontZ;
-    const x = activeVilla.userData.doorX;
-    animateCamera(new THREE.Vector3(x, 1.65, z - 1.45), new THREE.Vector3(x, 1.55, z - 3.2), 2100, () => {
-      mode = 'inside';
-      setCopy('VİLLA 01 · İÇ MEKÂN', 'Villanın İçindesiniz', 'Artık pencere değil, giriş kapısından içeri girdiniz. Kamerayı sürükleyerek salonu keşfedin.', 'İÇERİDESİNİZ', 'Sürükleyin: içeriyi keşfedin · Kapı düğmesiyle açıp kapatın');
-      controls.enabled = true; controls.target.set(x, 1.55, z - 1.7);
-      controls.minDistance = 1.0; controls.maxDistance = 8;
-      doorButton.hidden = false; doorButton.textContent = 'KAPIYI KAPAT';
-      exitButton.hidden = false;
-    });
-  }
-  function exitVilla() {
-    if (mode !== 'inside') return;
-    mode = 'exiting'; controls.enabled = false; exitButton.hidden = true;
-    setCopy('VİLLA 01 · ÇIKIŞ', 'Dışarı Çıkıyorsunuz', 'Kamera açık giriş kapısından geçerek bahçeye dönüyor…', 'ÇIKIŞ', 'Kapıdan dışarı çıkılıyor');
-    const z = activeVilla.userData.frontZ;
-    const x = activeVilla.userData.doorX;
-    activeVilla.userData.door.rotation.y = Math.PI * .52;
-    animateCamera(new THREE.Vector3(x, 1.65, z + 2.7), new THREE.Vector3(x, 1.55, z + 4.4), 2100, () => {
-      outside();
-    });
-  }
-  function secondVilla() {
-    mode = 'second'; activeVilla = villaB; villaA.visible = false; villaB.visible = true;
-    controls.enabled = true; controls.minDistance = 5; controls.maxDistance = 20;
-    controls.target.set(0, 2.5, 0); camera.position.set(10, 7, 12);
-    doorButton.hidden = false; doorButton.textContent = 'KAPIYI AÇ';
-    enter.hidden = true; exitButton.hidden = true;
-    setCopy('VİLLA 02 · SERBEST KEŞİF', 'İkinci Villa', 'Farklı cephe ve mimari detayları 360 derece döndürerek inceleyin.', '360° KEŞİF', 'Sürükleyin: döndürün · Yakınlaştırın: iki parmak veya tekerlek');
-    dot1.classList.remove('active'); dot2.classList.add('active');
-  }
-  function firstVilla() {
-    villaA.visible = true; villaB.visible = false; activeVilla = villaA; outside();
-  }
-  enter.addEventListener('click', enterVilla);
-  exitButton.addEventListener('click', exitVilla);
-  replay.addEventListener('click', firstVilla);
-  explore.addEventListener('click', secondVilla);
-  doorButton.addEventListener('click', () => {
-    if (mode === 'second') { setDoor(!doorOpen); return; }
-    setDoor(!doorOpen);
-  });
-  canvas.addEventListener('pointerdown', () => {
-    if (mode === 'outside') enterVilla();
-  }, { once: false });
-
-  const resize = () => {
-    const w = frame.clientWidth, h = frame.clientHeight;
-    if (!w || !h) return;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-  };
-  const ro = new ResizeObserver(resize); ro.observe(frame); resize();
-  let raf = 0;
-  function render(now) {
-    raf = requestAnimationFrame(render);
-    if (document.hidden) return;
-    if (transition) {
-      const tr = transition, raw = Math.min(1, (now - tr.start) / tr.duration);
-      const t = raw * raw * (3 - 2 * raw);
-      camera.position.lerpVectors(tr.fromPos, tr.toPos, t);
-      controls.target.lerpVectors(tr.fromTarget, tr.toTarget, t);
-      camera.lookAt(controls.target);
-      if (raw >= 1) { transition = null; if (tr.done) tr.done(); }
-    } else if (controls.enabled) {
-      controls.update();
-    } else {
-      camera.lookAt(controls.target);
-    }
-    renderer.render(scene, camera);
-  }
-  raf = requestAnimationFrame(render);
-  window.addEventListener('beforeunload', () => { cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); renderer.dispose(); });
-})();
-}).catch((error) => {
-  console.error('KARACA villa viewer failed:', error);
-  showArchError('3D YÜKLENEMEDİ · Sayfayı yenileyin veya internet bağlantısını kontrol edin.');
-});
-</script>
+<!-- Replaced procedural 3D villa with an embedded real filmed villa tour. -->
 
 </body>
 </html>
