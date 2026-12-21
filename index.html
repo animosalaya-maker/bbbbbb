@@ -229,6 +229,23 @@ footer .fl{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margi
 .vstep{position:absolute;left:max(16px,3vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:4;opacity:clamp(0,(var(--vt,0) - .2)/.05,1)}
 .villa.nogl .vstage{background:url() center/cover,#14110c}
 body.invilla .fab{opacity:0;pointer-events:none}.fab{transition:opacity .4s}
+
+.vgo{margin-top:12px;width:100%;padding:11px;border-radius:12px;border:1px solid #e2b44a;background:rgba(226,180,74,.12);color:#fbe7a1;font:800 12.5px Montserrat,sans-serif;letter-spacing:1.5px;cursor:pointer}
+.gal{position:fixed;inset:0;z-index:200;background:#050403;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.gal.open{opacity:1;pointer-events:auto}
+.gal .gh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;color:#fbe7a1}
+.gal .gh b{font:700 22px Cinzel,serif}.gal .gh small{display:block;font:800 10px Montserrat,sans-serif;letter-spacing:2.5px;color:#e2b44a}
+.gal .gx{width:42px;height:42px;border-radius:50%;border:1px solid rgba(226,180,74,.5);background:none;color:#fbe7a1;font-size:22px;cursor:pointer}
+.gal .gt{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gal .gt::-webkit-scrollbar{display:none}
+.gal .gt figure{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:0 10px;margin:0}
+.gal .gt img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;background:#15110b}
+.gal .gf{padding:12px 16px 20px;color:#d9ccb2;font-size:13px}
+.gal .gf .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gal .gd{display:flex;justify-content:center;gap:7px;margin-top:10px}.gal .gd i{width:7px;height:7px;border-radius:50%;background:rgba(226,180,74,.35)}.gal .gd i.on{background:#e2b44a}
+.gal .ga{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fbe7a1;font-size:22px;cursor:pointer}
+.gal .ga.l{left:10px}.gal .ga.r{right:10px}
+@media(max-width:700px){.gal .ga{display:none}}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 </style>
 </head>
@@ -278,14 +295,14 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       <div class="s2">EVİNİZİ BİRLİKTE GEZELİM</div>
     </div>
     <button class="vpin" data-r="salon" type="button"><span><i></i>SALON</span></button><button class="vpin" data-r="mutfak" type="button"><span><i></i>MUTFAK</span></button><button class="vpin" data-r="banyo" type="button"><span><i></i>BANYO</span></button><button class="vpin" data-r="yatak" type="button"><span><i></i>YATAK ODASI</span></button><button class="vpin" data-r="cocuk" type="button"><span><i></i>ÇOCUK ODASI</span></button><button class="vpin" data-r="teras" type="button"><span><i></i>TERAS</span></button>
-    <div class="vcard" data-t="0.1"><div class="k">01 · GİRİŞ</div><h3>Çelik Kapı</h3><p>Antrasit renkli, çok noktadan kilitli giriş kapısı. Kapı açılıyor, içeri buyurun.</p><div class="chips"><span class="chip">Çelik Kapı</span><span class="chip">Alüminyum Doğrama</span></div></div>
+    <div class="vcard" data-t="0.1"><div class="k">01 · GİRİŞ</div><h3>Çelik Kapı</h3><p>Antrasit renkli, çok noktadan kilitli giriş kapısı. Kapı açılıyor, içeri buyurun.</p><div class="chips"><span class="chip">Çelik Kapı</span><span class="chip">Alüminyum Doğrama</span></div><button class="vgo" type="button" data-room="giris">GERÇEK FOTOĞRAFLAR →</button></div>
 <div class="vcard" data-t="0.27"><div class="k">02 · VİLLAYA YUKARIDAN BAKIN</div><h3>Tek Katlı Modern Villa</h3><p>Çatı kalktı. Odaların üzerindeki altın noktalara dokunun ya da kaydırmaya devam edin.</p></div>
-<div class="vcard" data-t="0.37"><div class="k">03 · SALON</div><h3>Salon</h3><p>Yerden tavana geniş alüminyum pencerelerle gün boyu doğal ışık.</p><div class="chips"><span class="chip">Alüminyum Doğrama</span><span class="chip">Sineklik</span></div></div>
-<div class="vcard" data-t="0.47"><div class="k">04 · MUTFAK</div><h3>Mutfak</h3><p>Akordiyon cam kapı katlanarak açılır, mutfak terasla birleşir.</p><div class="chips"><span class="chip">Akordiyon Kapı</span><span class="chip">PVC Doğrama</span></div></div>
-<div class="vcard" data-t="0.56"><div class="k">05 · BANYO</div><h3>Banyo</h3><p>Temperli camlı duşakabin; ölçüye özel üretim, sızdırmaz montaj.</p><div class="chips"><span class="chip">Duşakabin</span></div></div>
-<div class="vcard" data-t="0.65"><div class="k">06 · YATAK ODASI</div><h3>Yatak Odası</h3><p>Panjur ile güneşi ve gürültüyü dışarıda bırakın, huzurla uyuyun.</p><div class="chips"><span class="chip">Panjur</span><span class="chip">Alüminyum Doğrama</span></div></div>
-<div class="vcard" data-t="0.74"><div class="k">07 · ÇOCUK ODASI</div><h3>Çocuk Odası</h3><p>Güvenli PVC pencere ve plise sineklik; temiz hava, böcek yok.</p><div class="chips"><span class="chip">PVC Doğrama</span><span class="chip">Sineklik</span></div></div>
-<div class="vcard" data-t="0.84"><div class="k">08 · TERAS & HAVUZ</div><h3>Teras</h3><p>Lamelli pergole, cam küpeşte ve cam balkon sistemleriyle dört mevsim dışarıda.</p><div class="chips"><span class="chip">Pergole</span><span class="chip">Küpeşte</span><span class="chip">Cam Balkon</span></div></div>
+<div class="vcard" data-t="0.37"><div class="k">03 · SALON</div><h3>Salon</h3><p>Yerden tavana geniş alüminyum pencerelerle gün boyu doğal ışık.</p><div class="chips"><span class="chip">Alüminyum Doğrama</span><span class="chip">Sineklik</span></div><button class="vgo" type="button" data-room="salon">GERÇEK FOTOĞRAFLAR →</button></div>
+<div class="vcard" data-t="0.47"><div class="k">04 · MUTFAK</div><h3>Mutfak</h3><p>Akordiyon cam kapı katlanarak açılır, mutfak terasla birleşir.</p><div class="chips"><span class="chip">Akordiyon Kapı</span><span class="chip">PVC Doğrama</span></div><button class="vgo" type="button" data-room="mutfak">GERÇEK FOTOĞRAFLAR →</button></div>
+<div class="vcard" data-t="0.56"><div class="k">05 · BANYO</div><h3>Banyo</h3><p>Temperli camlı duşakabin; ölçüye özel üretim, sızdırmaz montaj.</p><div class="chips"><span class="chip">Duşakabin</span></div><button class="vgo" type="button" data-room="banyo">GERÇEK FOTOĞRAFLAR →</button></div>
+<div class="vcard" data-t="0.65"><div class="k">06 · YATAK ODASI</div><h3>Yatak Odası</h3><p>Panjur ile güneşi ve gürültüyü dışarıda bırakın, huzurla uyuyun.</p><div class="chips"><span class="chip">Panjur</span><span class="chip">Alüminyum Doğrama</span></div><button class="vgo" type="button" data-room="yatak">GERÇEK FOTOĞRAFLAR →</button></div>
+<div class="vcard" data-t="0.74"><div class="k">07 · ÇOCUK ODASI</div><h3>Çocuk Odası</h3><p>Güvenli PVC pencere ve plise sineklik; temiz hava, böcek yok.</p><div class="chips"><span class="chip">PVC Doğrama</span><span class="chip">Sineklik</span></div><button class="vgo" type="button" data-room="cocuk">GERÇEK FOTOĞRAFLAR →</button></div>
+<div class="vcard" data-t="0.84"><div class="k">08 · TERAS & HAVUZ</div><h3>Teras</h3><p>Lamelli pergole, cam küpeşte ve cam balkon sistemleriyle dört mevsim dışarıda.</p><div class="chips"><span class="chip">Pergole</span><span class="chip">Küpeşte</span><span class="chip">Cam Balkon</span></div><button class="vgo" type="button" data-room="teras">GERÇEK FOTOĞRAFLAR →</button></div>
 <div class="vcard" data-t="0.98"><div class="k">ANAHTAR TESLİM</div><h3>Hayalinizdeki Ev</h3><p>Keşiften montaja tüm sistemler tek adreste. Ücretsiz keşif ve teklif için bize ulaşın.</p><div class="cta"><a class="w" href="https://wa.me/905059932562?text=Merhaba%2C%20%C3%BCcretsiz%20ke%C5%9Fif%20talep%20etmek%20istiyorum." target="_blank" rel="noopener">WhatsApp</a><a class="c" href="tel:+905059932562">0505 993 25 62</a></div></div>
 
     <button class="vskip" type="button">TURU GEÇ ↓</button>
@@ -834,9 +851,28 @@ if (renderer) {
 
 
 
+<div class="gal" id="gal" role="dialog" aria-modal="true" aria-label="Oda fotoğrafları">
+  <div class="gh"><div><small id="gk"></small><b id="gh"></b></div><button class="gx" type="button" aria-label="Kapat">×</button></div>
+  <div class="gt" id="gt"></div>
+  <button class="ga l" type="button" aria-label="Önceki">‹</button><button class="ga r" type="button" aria-label="Sonraki">›</button>
+  <div class="gf"><div>Bu odada kullanılan KARACA sistemleri:</div><div class="chips" id="gc"></div><div class="gd" id="gd"></div></div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>(function(){if(!window.Lenis||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var l=new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:.9});window.__lenis=l;function r(t){l.raf(t);requestAnimationFrame(r)}requestAnimationFrame(r);
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();l.scrollTo(id,{duration:1.4});}});});})();</script>
+<script>(function(){var R={"giris": {"k": "GİRİŞ", "h": "Çelik Kapı", "img": ["https://images.unsplash.com/photo-1711098256657-f40961037781?auto=format&fit=crop&w=1400&q=80"], "c": ["Çelik Kapı", "Alüminyum Doğrama"]}, "salon": {"k": "SALON", "h": "Salon", "img": ["https://images.unsplash.com/photo-1758565811176-ccd94357a844?auto=format&fit=crop&w=1400&q=80", "https://images.unsplash.com/photo-1758565811178-6341e9999f48?auto=format&fit=crop&w=1400&q=80", "https://images.unsplash.com/photo-1773578978637-c9771e7a9913?auto=format&fit=crop&w=1400&q=80"], "c": ["Alüminyum Doğrama", "Sineklik"]}, "mutfak": {"k": "MUTFAK", "h": "Mutfak", "img": ["https://images.unsplash.com/photo-1760072513457-651955c7074d?auto=format&fit=crop&w=1400&q=80", "https://images.unsplash.com/photo-1758998202918-d921125a700f?auto=format&fit=crop&w=1400&q=80"], "c": ["Akordiyon Kapı", "PVC Doğrama"]}, "banyo": {"k": "BANYO", "h": "Banyo", "img": ["https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=80", "https://images.unsplash.com/photo-1771929662486-f793e08f0f16?auto=format&fit=crop&w=1400&q=80", "https://images.unsplash.com/photo-1763485956310-55f3c0e822d5?auto=format&fit=crop&w=1400&q=80"], "c": ["Duşakabin"]}, "yatak": {"k": "YATAK ODASI", "h": "Yatak Odası", "img": ["https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1400&q=80", "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1400&q=80"], "c": ["Panjur", "Alüminyum Doğrama"]}, "cocuk": {"k": "ÇOCUK ODASI", "h": "Çocuk Odası", "img": ["https://images.unsplash.com/photo-1763478958800-3a2a6321f645?auto=format&fit=crop&w=1400&q=80", "https://images.unsplash.com/photo-1721395288477-b546804ce392?auto=format&fit=crop&w=1400&q=80", "https://images.unsplash.com/photo-1505692795793-20f543407193?auto=format&fit=crop&w=1400&q=80"], "c": ["PVC Doğrama", "Sineklik"]}, "teras": {"k": "TERAS & HAVUZ", "h": "Teras", "img": ["https://images.unsplash.com/photo-1613977257488-902d4de070b8?auto=format&fit=crop&w=1400&q=80", "https://images.unsplash.com/photo-1762545444269-75ab7fc7cc0a?auto=format&fit=crop&w=1400&q=80", "https://images.unsplash.com/photo-1565261949232-3fcc78206c0c?auto=format&fit=crop&w=1400&q=80"], "c": ["Pergole", "Küpeşte", "Cam Balkon"]}};
+var g=document.getElementById('gal'),gt=document.getElementById('gt'),gd=document.getElementById('gd');
+function dots(){var i=Math.round(gt.scrollLeft/Math.max(1,gt.clientWidth));[].forEach.call(gd.children,function(d,j){d.className=j===i?'on':''});}
+window.openRoom=function(k){var r=R[k];if(!r)return;document.getElementById('gk').textContent=r.k;document.getElementById('gh').textContent=r.h;
+gt.innerHTML=r.img.map(function(u){return '<figure><img src="'+u+'" alt="'+r.h+' - gerçek fotoğraf" loading="eager"></figure>'}).join('');
+document.getElementById('gc').innerHTML=r.c.map(function(c){return '<span class="chip">'+c+'</span>'}).join('');
+gd.innerHTML=r.img.map(function(){return '<i></i>'}).join('');gt.scrollLeft=0;dots();g.classList.add('open');if(window.__lenis)window.__lenis.stop();};
+function close(){g.classList.remove('open');if(window.__lenis)window.__lenis.start();}
+g.querySelector('.gx').onclick=close;document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+g.querySelector('.ga.l').onclick=function(){gt.scrollBy({left:-gt.clientWidth,behavior:'smooth'})};g.querySelector('.ga.r').onclick=function(){gt.scrollBy({left:gt.clientWidth,behavior:'smooth'})};
+gt.addEventListener('scroll',dots,{passive:true});
+document.querySelectorAll('.vgo').forEach(function(b){b.onclick=function(){openRoom(b.dataset.room)}});
+Object.keys(R).forEach(function(k){var im=new Image();im.src=R[k].img[0];});})();</script>
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -1099,7 +1135,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
   const pinPos = { salon: [-4.4, 1.2, 2.2], mutfak: [-4.6, 1.2, -2.6], banyo: [.5, 1.2, -2.5], yatak: [5.2, 1.2, -2.6], cocuk: [5, 1.2, 3.2], teras: [-3.5, 1.2, -7.2] };
   const pinT = { salon: .37, mutfak: .47, banyo: .56, yatak: .65, cocuk: .74, teras: .84 };
   function goT(t) { const r = sec.getBoundingClientRect(); const y = window.scrollY + r.top + t * (sec.offsetHeight - window.innerHeight); if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.6 }); else window.scrollTo({ top: y, behavior: 'smooth' }); }
-  pins.forEach((p) => p.addEventListener('click', () => goT(pinT[p.dataset.r])));
+  pins.forEach((p) => p.addEventListener('click', () => { if (window.openRoom) window.openRoom(p.dataset.r); else goT(pinT[p.dataset.r]); }));
   sec.querySelector('.vskip')?.addEventListener('click', () => { const n = document.getElementById('hizmetler'); if (!n) return; if (window.__lenis) window.__lenis.scrollTo(n, { duration: 1.4 }); else n.scrollIntoView({ behavior: 'smooth' }); });
 
   /* ---------- loop ---------- */
