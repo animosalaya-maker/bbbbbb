@@ -1016,7 +1016,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/exampl
   }
   function setDoor(open) {
     doorOpen = open;
-    activeVilla.userData.door.rotation.y = open ? -Math.PI * .52 : 0;
+    activeVilla.userData.door.rotation.y = open ? Math.PI * .52 : 0;
     doorButton.hidden = false;
     doorButton.textContent = open ? 'KAPIYI KAPAT' : 'KAPIYI AÇ';
   }
@@ -1033,7 +1033,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/exampl
     setDoor(true);
     const z = activeVilla.userData.frontZ;
     const x = activeVilla.userData.doorX;
-    animateCamera(new THREE.Vector3(x, 1.65, z + 1.45), new THREE.Vector3(x, 1.55, z - 1.5), 2100, () => {
+    animateCamera(new THREE.Vector3(x, 1.65, z - 1.45), new THREE.Vector3(x, 1.55, z - 3.2), 2100, () => {
       mode = 'inside';
       setCopy('VİLLA 01 · İÇ MEKÂN', 'Villanın İçindesiniz', 'Artık pencere değil, giriş kapısından içeri girdiniz. Kamerayı sürükleyerek salonu keşfedin.', 'İÇERİDESİNİZ', 'Sürükleyin: içeriyi keşfedin · Kapı düğmesiyle açıp kapatın');
       controls.enabled = true; controls.target.set(x, 1.55, z - 1.7);
