@@ -840,9 +840,19 @@ if (renderer) {
 }
 </script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
-
+const archStatus = document.getElementById('arch-status');
+const archFrame = document.getElementById('arch-frame');
+const showArchError = (message) => {
+  if (archStatus) {
+    archStatus.textContent = message;
+    archStatus.style.cssText += ';display:block!important;color:#f5d98c;background:rgba(10,9,7,.88);padding:12px 16px;border:1px solid rgba(226,180,74,.5);border-radius:10px;max-width:90%;white-space:normal;z-index:10';
+  }
+};
+Promise.all([
+  import('https://esm.sh/three@0.170.0'),
+  import('https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js')
+]).then(([THREE, controlsModule]) => {
+const OrbitControls = controlsModule.OrbitControls;
 (() => {
   const frame = document.getElementById('arch-frame');
   const canvas = document.getElementById('arch-canvas');
@@ -1097,6 +1107,10 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/exampl
   raf = requestAnimationFrame(render);
   window.addEventListener('beforeunload', () => { cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); renderer.dispose(); });
 })();
+}).catch((error) => {
+  console.error('KARACA villa viewer failed:', error);
+  showArchError('3D YÜKLENEMEDİ · Sayfayı yenileyin veya internet bağlantısını kontrol edin.');
+});
 </script>
 
 </body>
