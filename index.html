@@ -206,6 +206,38 @@ footer .fl{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margi
 .karaca-real-video .arch-meta{pointer-events:none;text-shadow:0 2px 12px #000}
 .karaca-real-video .arch-status{z-index:2;display:inline-flex;text-decoration:none}
 @media(max-width:700px){.karaca-real-video{aspect-ratio:9/16;max-height:78vh}.karaca-real-video .arch-meta{max-width:85%}}
+
+/* KARACA immersive single-storey entry flow */
+.karaca-entry{position:relative;min-height:calc(100svh - 82px);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,48px);background:#090806;color:#f5ead2}
+.ke-backdrop{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,5,4,.94) 0%,rgba(5,5,4,.72) 48%,rgba(5,5,4,.26) 100%),linear-gradient(0deg,rgba(5,5,4,.72),transparent 55%),url('https://img.youtube.com/vi/jO8HG33oXOQ/maxresdefault.jpg') center/cover no-repeat;transform:scale(1.025)}
+.ke-backdrop:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 50%,transparent 0,rgba(5,5,4,.22) 65%,rgba(5,5,4,.58) 100%)}
+.ke-brand{display:flex;align-items:center;gap:12px;z-index:1;color:#e8c36d;font:700 20px Cinzel,Georgia,serif;letter-spacing:3px}
+.ke-brand svg{width:52px;height:32px}.ke-brand small{display:block;font:700 8px Montserrat,sans-serif;letter-spacing:2px;color:#c8b68e;margin-top:4px}
+.ke-content{width:min(100%,1080px);margin:auto 0;z-index:1;padding:clamp(44px,8vh,90px) 0}
+.ke-step{max-width:680px;animation:keIn .55s ease both}
+.ke-kicker{font-size:10px;font-weight:800;letter-spacing:3px;color:#e7c46e}
+.ke-step h1{font:700 clamp(38px,6.8vw,76px)/1.04 Cinzel,Georgia,serif;color:#f5e4b7;margin:20px 0}
+.ke-step h1 em{font-style:normal;color:#d8ae55}
+.ke-step>p{max-width:530px;color:#e0d6c4;font-size:clamp(14px,1.4vw,17px);line-height:1.9}
+.ke-button{display:inline-flex;align-items:center;gap:30px;margin-top:30px;padding:15px 22px;border:1px solid #e4bd62;border-radius:3px;background:linear-gradient(135deg,#f7e3a0,#c18b32);color:#171006;font:800 11px Montserrat,sans-serif;letter-spacing:1.4px;cursor:pointer;box-shadow:0 10px 35px #0005}
+.ke-button span{font-size:18px}
+.ke-step h2{font:700 clamp(27px,4vw,44px) Cinzel,Georgia,serif;color:#f4dfac;margin:15px 0 28px}
+.ke-choice{display:grid;grid-template-columns:minmax(180px, .9fr) 1.1fr;max-width:760px;min-height:280px;border:1px solid #a78345;border-radius:12px;overflow:hidden;background:rgba(13,11,8,.84);backdrop-filter:blur(12px)}
+.ke-choice-photo{background:url('https://img.youtube.com/vi/jO8HG33oXOQ/hqdefault.jpg') center/cover no-repeat;min-height:260px}
+.ke-choice-copy{padding:clamp(20px,3vw,34px);align-self:center}
+.ke-choice-copy>span{font-size:10px;letter-spacing:2px;color:#e7c46e;font-weight:800}
+.ke-choice-copy h3{font:700 27px Cinzel,Georgia,serif;color:#f4dfac;margin:12px 0}
+.ke-choice-copy p{color:#d8cdb8;line-height:1.8;font-size:13px}
+.ke-back{border:1px solid #9c7b3f;border-radius:999px;padding:10px 15px;background:#100e0bd9;color:#e7c46e;font:700 10px Montserrat,sans-serif;letter-spacing:1px;cursor:pointer;margin-top:18px}
+.ke-video-step{max-width:1000px;width:100%}
+.ke-video{position:relative;width:100%;aspect-ratio:16/9;max-height:68svh;background:#000;border:1px solid #9c7b3f;border-radius:12px;overflow:hidden;box-shadow:0 25px 70px #0009}
+.ke-video iframe{width:100%;height:100%;border:0;display:block}
+.ke-video-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ke-video-actions a{color:#e7c46e;font-size:11px;text-decoration:none}
+.ke-foot{display:flex;justify-content:space-between;color:#bca777;font-size:9px;letter-spacing:2px;z-index:1}
+@keyframes keIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.karaca-entry{min-height:calc(100svh - 70px);padding:20px}.ke-backdrop{background-position:58% center}.ke-choice{grid-template-columns:1fr}.ke-choice-photo{min-height:170px}.ke-choice-copy{padding:20px}.ke-video{aspect-ratio:9/16;max-height:65svh}.ke-step h1{font-size:clamp(36px,11vw,56px)}}
+@media(prefers-reduced-motion:reduce){.ke-step{animation:none}}
 </style>
 </head>
 <body>
@@ -242,67 +274,39 @@ footer .fl{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margi
   <a class="callbtn" href="tel:+905059932562"><svg><use href="#i-phone"/></svg><span>0505 993 25 62</span></a>
 </header>
 
-<!-- ============ INTRO ============ -->
-<section class="intro" data-scroll="pin" aria-label="Giriş">
-  <div class="stage">
-    <div class="welcome">
-      <img data-k="int" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Geniş cam yüzeyli modern salon">
-      <div>
-        <div class="shead" style="margin-bottom:0"><span class="k">HOŞ GELDİNİZ</span></div>
-        <h2 class="gold">Evinize değer katan<br>sistemler</h2>
-        <p>Pencereden kapıya, cam balkondan kepenge kadar tüm ihtiyaçlarınız tek adreste. Aşağı kaydırın, her sistemi yakından görün.</p>
-        <div class="chips"><span class="chip">Anahtar Teslim</span><span class="chip">Ücretsiz Keşif</span><span class="chip">Ölçüye Özel Üretim</span></div>
+<!-- ============ KARACA IMMERSIVE ENTRY ============ -->
+<section class="karaca-entry" id="karaca-entry" aria-label="Tek katlı villa deneyimi">
+  <div class="ke-backdrop" aria-hidden="true"></div>
+  <div class="ke-brand"><svg viewBox="0 0 200 110"><use href="#logo"/></svg><span>KARACA <small>YAPI &amp; CAM BALKON SİSTEMLERİ</small></span></div>
+  <div class="ke-content">
+    <div class="ke-step" id="ke-step-1">
+      <span class="ke-kicker">MİMARİ DENEYİM · TEK KATLI VİLLA</span>
+      <h1>Hayalinizdeki evi<br><em>keşfetmeye başlayın.</em></h1>
+      <p>Önce yapıyı seçin, ardından kapıdan içeri girerek gerçek çekimle hazırlanmış iç mekân turunu izleyin.</p>
+      <button class="ke-button" id="ke-start" type="button">YAPIYI KEŞFET <span>↗</span></button>
+    </div>
+    <div class="ke-step" id="ke-step-2" hidden>
+      <span class="ke-kicker">KARACA · TEK KATLI MODEL</span>
+      <h2>Nasıl keşfetmek istersiniz?</h2>
+      <div class="ke-choice">
+        <div class="ke-choice-photo" role="img" aria-label="Modern villa iç mekânı"></div>
+        <div class="ke-choice-copy"><span>01 · İÇ MEKÂN</span><h3>Modern Villa Turu</h3><p>Salon, yemek alanı, mutfak ve yaşam alanlarını tek bir gerçek video turunda görün.</p><button class="ke-button" id="ke-enter" type="button">İÇERİ GİR <span>→</span></button></div>
       </div>
+      <button class="ke-back" id="ke-back" type="button">← GERİ</button>
     </div>
-    <div class="cam" id="cam">
-      <img class="ext" data-k="ext" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Antrasit alüminyum giriş kapısı ve alüminyum pencereli modern ev cephesi">
-      <div class="door">
-        <div class="behind"><img data-k="int" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>
-        <div class="leaf"><img data-k="ext" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>
+    <div class="ke-step ke-video-step" id="ke-step-3" hidden>
+      <span class="ke-kicker">01 · GERÇEK VİLLA ÇEKİMİ</span>
+      <h2>Modern Villa · İç Mekân Turu</h2>
+      <div class="ke-video">
+        <iframe id="ke-video-frame" title="Modern villa interior walkthrough – real filmed video" data-src="https://www.youtube-nocookie.com/embed/jO8HG33oXOQ?autoplay=1&mute=1&rel=0&modestbranding=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; gyroscope; accelerometer; web-share" allowfullscreen></iframe>
       </div>
-      <div class="glowfloor"></div>
+      <div class="ke-video-actions"><button class="ke-back" id="ke-choose-again" type="button">← DİĞER SEÇENEKLERE DÖN</button><a href="https://www.youtube.com/watch?v=jO8HG33oXOQ" target="_blank" rel="noopener noreferrer">Videoyu YouTube'da aç ↗</a></div>
     </div>
-    <div class="shade"></div>
-    <div class="hero-ui">
-      <svg viewBox="0 0 200 110" aria-hidden="true" style="width:min(40vw,190px)"><use href="#logo"/></svg>
-      <h1 class="gold">KARACA</h1>
-      <div class="sub gold">YAPI &amp; CAM BALKON SİSTEMLERİ</div>
-      <div class="sub2">DEKORASYON &amp; ALÜMİNYUM DOĞRAMA</div>
-    </div>
-    <div class="hint"><span class="mouse"></span>KAYDIRIN, KAPI AÇILSIN</div>
   </div>
+  <div class="ke-foot"><span>TEK KATLI MİMARİ · MODERN YAŞAM</span><span>01 / 01</span></div>
 </section>
 
 
-<!-- ============ KARACA ARCHITECTURAL EXPERIENCE ============ -->
-<section class="arch-showcase" id="mimari-deneyim">
-  <div class="wrap">
-    <div class="shead">
-      <span class="k">MİMARİ DENEYİM</span>
-      <h2 class="gold">KARACA ile Yapıyı Keşfedin</h2>
-      <p>Önce modern villayı dışarıdan görün, ardından kapısı açıldığında kamerayla içeri girin. İkinci villayı da serbestçe keşfedin.</p>
-      <svg class="orn" viewBox="0 0 150 14"><path d="M0 7h58M92 7h58" stroke="url(#gg)" stroke-width="1.5"/><path d="M75 1l6 6-6 6-6-6z" fill="url(#gg)"/></svg>
-    </div>
-    <div class="arch-frame karaca-real-video" id="arch-frame">
-      <div class="karaca-video-wrap">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/jO8HG33oXOQ?rel=0&modestbranding=1"
-          title="Real luxury villa interior walkthrough by Spazio"
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen></iframe>
-      </div>
-      <div class="arch-meta">
-        <div class="eyebrow">GERÇEK VİLLA ÇEKİMİ · İÇ MEKÂN TURU</div>
-        <h3>Modern Luxury Villa</h3>
-        <p>Gerçek kamera çekimi: salon, yemek alanı, merdiven, mutfak ve çalışma odası.</p>
-      </div>
-      <a class="arch-status" href="https://www.youtube.com/watch?v=jO8HG33oXOQ" target="_blank" rel="noopener noreferrer">VİDEOYU YOUTUBE'DA AÇ</a>
-    </div>
-    <div class="arch-dots" aria-hidden="true"><span class="active" id="arch-dot-1"></span><span id="arch-dot-2"></span></div>
-  </div>
-</section>
 
 <!-- ============ SERVICES ============ -->
 <section id="hizmetler">
@@ -848,6 +852,19 @@ if (renderer) {
 }
 </script>
 <!-- Replaced procedural 3D villa with an embedded real filmed villa tour. -->
+
+
+<script>
+(() => {
+ const steps=[document.getElementById('ke-step-1'),document.getElementById('ke-step-2'),document.getElementById('ke-step-3')];
+ const show=(n)=>steps.forEach((el,i)=>{el.hidden=i!==n;});
+ const video=document.getElementById('ke-video-frame');
+ document.getElementById('ke-start')?.addEventListener('click',()=>show(1));
+ document.getElementById('ke-back')?.addEventListener('click',()=>show(0));
+ document.getElementById('ke-enter')?.addEventListener('click',()=>{show(2);if(video&&!video.src)video.src=video.dataset.src;});
+ document.getElementById('ke-choose-again')?.addEventListener('click',()=>{if(video)video.src='';show(1);});
+})();
+</script>
 
 </body>
 </html>
