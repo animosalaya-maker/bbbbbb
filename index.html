@@ -974,17 +974,73 @@ const OrbitControls = controlsModule.OrbitControls;
         box(root, .09, 1.34, .07, mat.dark, side * (width / 2 + .05), 4.2, z - .55);
       }
     }
-    // Living room furniture visible through the open door.
-    box(root, 2.1, .42, .82, mat.wood, -1.1, .55, -.85);
-    box(root, 2.0, .12, .76, mat.white, -1.1, .82, -.85);
-    box(root, .75, .38, .75, mat.dark, 1.55, .48, -.8);
-    box(root, 1.1, .08, .62, mat.gold, 0, .42, -2.0);
-    box(root, .08, 1.35, .08, mat.gold, -2.9, 1.0, -2.9);
-    box(root, .08, 1.35, .08, mat.gold, 2.9, 1.0, -2.9);
-    // Interior warm ceiling lamps.
+    // Photorealistic-style furnished living room: layered sofa, cushions and rug.
+    const fabric = new THREE.MeshStandardMaterial({ color: variant ? 0x77766f : 0xb7aa98, roughness: .96 });
+    const fabricLight = new THREE.MeshStandardMaterial({ color: 0xd5c8b5, roughness: .98 });
+    const leather = new THREE.MeshStandardMaterial({ color: 0x49352a, roughness: .78 });
+    const screen = new THREE.MeshStandardMaterial({ color: 0x080b10, metalness: .22, roughness: .12, emissive: 0x101b29, emissiveIntensity: .28 });
+    const ceramic = new THREE.MeshStandardMaterial({ color: 0xe5e0d5, roughness: .24 });
+    const rug = new THREE.MeshStandardMaterial({ color: variant ? 0x77715e : 0x9b8870, roughness: 1 });
+    // Main seating area.
+    box(root, 3.25, .07, 2.15, rug, -.95, .31, -.25);
+    box(root, 2.55, .22, .86, mat.wood, -1.45, .47, -.55);
+    box(root, 2.5, .34, .78, fabric, -1.45, .76, -.55);
+    box(root, 2.55, .92, .25, fabric, -1.45, 1.12, -.94);
+    box(root, .24, .65, .86, fabric, -2.72, .86, -.55);
+    box(root, .24, .65, .86, fabric, -.18, .86, -.55);
+    for (const x of [-2.18,-1.45,-.72]) {
+      box(root, .66, .13, .63, fabricLight, x, .99, -.49);
+      box(root, .5, .34, .12, variant ? leather : fabricLight, x, 1.23, -.84);
+    }
+    for (const x of [-2.48,-.42]) for (const z of [-.86,-.22]) box(root,.1,.16,.1,mat.dark,x,.35,z);
+    // Coffee table with a stone top, timber legs and small decor.
+    box(root, 1.42, .12, .76, ceramic, -.75, .58, .72);
+    for (const x of [-1.35,-.15]) for (const z of [.45,.99]) box(root,.07,.48,.07,mat.dark,x,.34,z);
+    box(root, .26, .12, .2, mat.gold, -.85, .7, .72);
+    sphere(root, -.85, .82, .72, .12, mat.green);
+    // Media wall and large flat-screen TV facing the entrance.
+    box(root, 2.75, 2.15, .12, variant ? mat.dark : mat.wood, .9, 1.35, -3.18);
+    box(root, 2.12, 1.22, .1, mat.black, .9, 1.62, -3.08);
+    box(root, 2.02, 1.12, .025, screen, .9, 1.62, -3.015, false);
+    box(root, 2.55, .16, .48, mat.wood, .9, .48, -2.86);
+    for (const x of [-.1,1.9]) box(root,.06,.38,.06,mat.gold,x,.22,-2.86);
+    // Dining table and four individual chairs on the right side.
+    box(root, 1.65, .12, 1.05, mat.wood, 2.15, .88, -1.35);
+    for (const x of [1.48,2.82]) for (const z of [-1.72,-.98]) {
+      box(root,.09,.62,.09,mat.dark,x,.48,z);
+      box(root,.48,.12,.48,fabricLight,x,.68,z);
+      box(root,.46,.58,.1,leather,x,.96,z-.2);
+    }
+    // Kitchen island, cabinets, sink and tap along the rear-right wall.
+    box(root, 2.0, .72, .62, mat.white, 2.65, .72, -2.75);
+    box(root, 2.08, .09, .7, ceramic, 2.65, 1.12, -2.75);
+    box(root, .62, .025, .38, mat.dark, 2.15, 1.18, -2.75);
+    box(root, .035, .34, .035, mat.dark, 2.15, 1.34, -2.9);
+    for (const x of [2.05,2.65,3.25]) box(root,.48,.58,.035,mat.wood,x,.72,-2.42);
+    // Compact work desk, monitor, keyboard and office chair by the left wall.
+    box(root, 1.35, .1, .62, mat.wood, -2.75, .82, -2.2);
+    for (const x of [-3.3,-2.2]) for (const z of [-2.42,-1.98]) box(root,.055,.78,.055,mat.dark,x,.4,z);
+    box(root, .72, .48, .045, mat.black, -2.75, 1.13, -2.39);
+    box(root, .66, .38, .018, screen, -2.75, 1.13, -2.36, false);
+    box(root, .48, .025, .22, mat.dark, -2.75, .89, -1.98);
+    box(root, .48, .12, .46, leather, -2.75, .58, -1.15);
+    box(root, .48, .58, .12, leather, -2.75, .9, -1.36);
+    box(root, .08, .48, .08, mat.dark, -2.75, .3, -1.15);
+    // Floor-to-ceiling curtains and indoor plants soften the room.
+    for (const x of [-3.0,3.0]) {
+      box(root,.16,2.25,.22,fabricLight,x,1.35,3.12);
+      box(root,.12,2.25,.22,fabric,x+.18,1.35,3.12);
+    }
+    for (const x of [-3.0,3.25]) {
+      box(root,.42,.42,.42,mat.stone,x,.45,1.0);
+      box(root,.08,.85,.08,mat.wood,x,.95,1.0);
+      sphere(root,x,1.55,1.0,.42,mat.green);
+    }
+    // Warm layered ceiling lights and soft room illumination.
     for (const x of [-2, 0, 2]) {
-      const lamp = new THREE.PointLight(0xffc47a, 5, 6);
+      const lamp = new THREE.PointLight(0xffc47a, 5, 7);
       lamp.position.set(x, 2.55, -1.2); root.add(lamp);
+      box(root,.32,.055,.32,mat.gold,x,2.78,-1.2);
     }
     // Door leaf is attached to a real hinge pivot at the left edge.
     const hinge = new THREE.Group();
