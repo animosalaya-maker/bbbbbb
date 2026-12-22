@@ -265,11 +265,24 @@ body.invilla .fab{opacity:0;pointer-events:none}.fab{transition:opacity .4s}
 .vchoice .in{background:var(--goldgrad);color:#1a1207;border:0}
 .vchoice .out{background:rgba(12,10,7,.65);color:#fbe7a1;border:1px solid rgba(226,180,74,.6)}
 .progress{width:3px}
+
+.scene .sbg{position:absolute;left:-6%;top:-6%;width:112%;height:112%;object-fit:cover;filter:brightness(.5) saturate(.95) contrast(1.05);transform:translateY(calc((var(--a,0) - .5) * -5%)) scale(calc(1.06 - var(--a,0) * .06));transition:filter .4s}
+.scene .sov{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,rgba(10,9,7,.15),rgba(10,9,7,.72) 75%),linear-gradient(180deg,rgba(10,9,7,.55),rgba(10,9,7,.05) 35%,rgba(10,9,7,.1) 65%,rgba(10,9,7,.8));pointer-events:none}
+.scene .sov:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(226,180,74,.18),transparent 45%,rgba(168,116,32,.14));mix-blend-mode:soft-light}
+.scene .wm{position:absolute;right:16px;bottom:34px;font:800 clamp(18px,4vw,26px)/1 Cinzel,serif;letter-spacing:3px;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.55;pointer-events:none}
+.scene .wm small{display:block;font:800 7.5px Montserrat,sans-serif;letter-spacing:2.2px;margin-top:4px;color:#e2b44a;-webkit-text-fill-color:#e2b44a}
+.progress{left:0!important;width:28px!important;background:linear-gradient(90deg,transparent 12px,rgba(226,180,74,.22) 12px,rgba(226,180,74,.22) 15px,transparent 15px)!important;pointer-events:auto!important;cursor:grab;touch-action:none;z-index:90!important}
+.progress.drag{cursor:grabbing}
+.progress:before{left:12px!important;width:3px!important}
+.progress:after{left:13.5px!important;width:18px!important;height:18px!important;margin:-9px 0 0 -9px!important;cursor:grab}
+.progress.drag:after{transform:scale(1.25)}
+.progress .pl{position:absolute;left:30px;top:calc(var(--sp,0)*100%);transform:translateY(-50%);font:800 9px Montserrat,sans-serif;letter-spacing:1.5px;color:#1a1207;background:var(--goldgrad);padding:4px 7px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+.progress:hover .pl,.progress.drag .pl{opacity:1}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 </style>
 </head>
 <body>
-<div class="progress" id="prog"></div>
+<div class="progress" id="prog" role="slider" aria-label="Sayfada ilerle" title="Sürükleyin"><span class="pl">SÜRÜKLE</span></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -342,7 +355,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </div>
 
     <article class="svc" data-scroll>
-      <div class="scene s-alu" role="img" aria-label="Parçalarına ayrılan alüminyum pencere, kaydırdıkça birleşir">
+      <div class="scene s-alu" role="img" aria-label="Parçalarına ayrılan alüminyum pencere, kaydırdıkça birleşir"><img class="sbg" src="https://images.unsplash.com/photo-1758801305205-edbf3de97b1b?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy" decoding="async"><div class="sov"></div><div class="wm">KARACA<small>YAPI &amp; CAM BALKON</small></div>
         <span class="lbl">ALÜMİNYUM</span><span class="pct"></span>
         <div class="v3" data-m="window:alu"></div><span class="asm">PARÇALAR BİRLEŞİYOR</span>
       </div>
@@ -353,7 +366,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </article>
 
     <article class="svc" data-scroll>
-      <div class="scene s-pvc" role="img" aria-label="Parçalarına ayrılan PVC pencere, kaydırdıkça birleşir">
+      <div class="scene s-pvc" role="img" aria-label="Parçalarına ayrılan PVC pencere, kaydırdıkça birleşir"><img class="sbg" src="https://images.unsplash.com/photo-1730718949490-8bb461a9d9bc?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy" decoding="async"><div class="sov"></div><div class="wm">KARACA<small>YAPI &amp; CAM BALKON</small></div>
         <span class="lbl">PVC</span><span class="pct"></span>
         <div class="v3" data-m="window:pvc"></div><span class="asm">PARÇALAR BİRLEŞİYOR</span>
       </div>
@@ -364,7 +377,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </article>
 
     <article class="svc" data-scroll>
-      <div class="scene s-cb" role="img" aria-label="Cam balkon panelleri, kaydırdıkça birleşir" style="aspect-ratio:1/1">
+      <div class="scene s-cb" role="img" aria-label="Cam balkon panelleri, kaydırdıkça birleşir" style="aspect-ratio:1/1"><img class="sbg" src="https://images.unsplash.com/photo-1565261949232-3fcc78206c0c?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy" decoding="async"><div class="sov"></div><div class="wm">KARACA<small>YAPI &amp; CAM BALKON</small></div>
         <span class="lbl">CAM BALKON</span><span class="pct"></span>
         <div class="v3" data-m="cambalkon"></div><span class="asm">PARÇALAR BİRLEŞİYOR</span>
       </div>
@@ -375,7 +388,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </article>
 
     <article class="svc" data-scroll>
-      <div class="scene s-sin" role="img" aria-label="Plise sineklik, kaydırdıkça birleşir">
+      <div class="scene s-sin" role="img" aria-label="Plise sineklik, kaydırdıkça birleşir"><img class="sbg" src="https://images.unsplash.com/photo-1758998243249-4cc82f0df9e8?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy" decoding="async"><div class="sov"></div><div class="wm">KARACA<small>YAPI &amp; CAM BALKON</small></div>
         <span class="lbl">SİNEKLİK</span><span class="pct"></span>
         <div class="v3" data-m="sineklik"></div><span class="asm">PARÇALAR BİRLEŞİYOR</span>
       </div>
@@ -386,7 +399,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </article>
 
     <article class="svc" data-scroll>
-      <div class="scene s-dus" role="img" aria-label="Duşakabin parçaları, kaydırdıkça birleşir">
+      <div class="scene s-dus" role="img" aria-label="Duşakabin parçaları, kaydırdıkça birleşir"><img class="sbg" src="https://images.unsplash.com/photo-1771929662486-f793e08f0f16?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy" decoding="async"><div class="sov"></div><div class="wm">KARACA<small>YAPI &amp; CAM BALKON</small></div>
         <span class="lbl">DUŞAKABİN</span><span class="pct"></span>
         <div class="v3" data-m="dus"></div><span class="asm">PARÇALAR BİRLEŞİYOR</span>
       </div>
@@ -397,7 +410,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </article>
 
     <article class="svc" data-scroll>
-      <div class="scene s-kup" role="img" aria-label="Cam küpeşte parçaları, kaydırdıkça birleşir" style="aspect-ratio:1/1">
+      <div class="scene s-kup" role="img" aria-label="Cam küpeşte parçaları, kaydırdıkça birleşir" style="aspect-ratio:1/1"><img class="sbg" src="https://images.unsplash.com/photo-1762545444269-75ab7fc7cc0a?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy" decoding="async"><div class="sov"></div><div class="wm">KARACA<small>YAPI &amp; CAM BALKON</small></div>
         <span class="lbl">KÜPEŞTE</span><span class="pct"></span>
         <div class="v3" data-m="kupeste"></div><span class="asm">PARÇALAR BİRLEŞİYOR</span>
       </div>
@@ -408,7 +421,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </article>
 
     <article class="svc" data-scroll>
-      <div class="scene s-per" role="img" aria-label="Lamelli pergole, kaydırdıkça birleşir" style="aspect-ratio:1/1">
+      <div class="scene s-per" role="img" aria-label="Lamelli pergole, kaydırdıkça birleşir" style="aspect-ratio:1/1"><img class="sbg" src="https://images.unsplash.com/photo-1766087752966-b9a7b058b7da?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy" decoding="async"><div class="sov"></div><div class="wm">KARACA<small>YAPI &amp; CAM BALKON</small></div>
         <span class="lbl">PERGOLE</span><span class="pct"></span>
         <div class="v3" data-m="pergole"></div><span class="asm">PARÇALAR BİRLEŞİYOR</span>
       </div>
@@ -419,7 +432,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </article>
 
     <article class="svc" data-scroll>
-      <div class="scene s-cel" role="img" aria-label="Çelik kapı parçaları, kaydırdıkça birleşir">
+      <div class="scene s-cel" role="img" aria-label="Çelik kapı parçaları, kaydırdıkça birleşir"><img class="sbg" src="https://images.unsplash.com/photo-1711098256657-f40961037781?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy" decoding="async"><div class="sov"></div><div class="wm">KARACA<small>YAPI &amp; CAM BALKON</small></div>
         <span class="lbl">ÇELİK KAPI</span><span class="pct"></span>
         <div class="v3" data-m="celik"></div><span class="asm">PARÇALAR BİRLEŞİYOR</span>
       </div>
@@ -430,7 +443,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </article>
 
     <article class="svc" data-scroll>
-      <div class="scene s-ako" role="img" aria-label="Akordiyon kapı panelleri, kaydırdıkça birleşir" style="aspect-ratio:1/1">
+      <div class="scene s-ako" role="img" aria-label="Akordiyon kapı panelleri, kaydırdıkça birleşir" style="aspect-ratio:1/1"><img class="sbg" src="https://images.unsplash.com/photo-1758998202918-d921125a700f?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy" decoding="async"><div class="sov"></div><div class="wm">KARACA<small>YAPI &amp; CAM BALKON</small></div>
         <span class="lbl">AKORDİYON KAPI</span><span class="pct"></span>
         <div class="v3" data-m="akordiyon"></div><span class="asm">PARÇALAR BİRLEŞİYOR</span>
       </div>
@@ -441,7 +454,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </article>
 
     <article class="svc" data-scroll>
-      <div class="scene s-kep" role="img" aria-label="Kepenk lamelleri, kaydırdıkça birleşir" style="aspect-ratio:1/1">
+      <div class="scene s-kep" role="img" aria-label="Kepenk lamelleri, kaydırdıkça birleşir" style="aspect-ratio:1/1"><img class="sbg" src="https://images.unsplash.com/photo-1728450136782-ba5c9e348889?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy" decoding="async"><div class="sov"></div><div class="wm">KARACA<small>YAPI &amp; CAM BALKON</small></div>
         <span class="lbl">OTOMATİK KEPENK</span><span class="pct"></span>
         <div class="v3" data-m="roller:kep"></div><span class="asm">PARÇALAR BİRLEŞİYOR</span>
       </div>
@@ -452,7 +465,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </article>
 
     <article class="svc" data-scroll>
-      <div class="scene s-pan" role="img" aria-label="Panjur lamelleri, kaydırdıkça birleşir">
+      <div class="scene s-pan" role="img" aria-label="Panjur lamelleri, kaydırdıkça birleşir"><img class="sbg" src="https://images.unsplash.com/photo-1534691601885-2b18af007add?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy" decoding="async"><div class="sov"></div><div class="wm">KARACA<small>YAPI &amp; CAM BALKON</small></div>
         <span class="lbl">PANJUR</span><span class="pct"></span>
         <div class="v3" data-m="roller:pan"></div><span class="asm">PARÇALAR BİRLEŞİYOR</span>
       </div>
@@ -1211,5 +1224,11 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 })();
 
 </script>
+<script>(function(){var p=document.getElementById('prog');if(!p)return;var on=false;
+function go(e){var r=p.getBoundingClientRect(),f=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)),y=f*(document.documentElement.scrollHeight-innerHeight);
+if(window.__lenis)window.__lenis.scrollTo(y,{immediate:true,force:true});else window.scrollTo(0,y);}
+p.addEventListener('pointerdown',function(e){on=true;p.classList.add('drag');try{p.setPointerCapture(e.pointerId)}catch(_){}go(e);e.preventDefault();});
+p.addEventListener('pointermove',function(e){if(on){go(e);e.preventDefault();}});
+function end(){on=false;p.classList.remove('drag');}p.addEventListener('pointerup',end);p.addEventListener('pointercancel',end);})();</script>
 </body>
 </html>
