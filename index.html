@@ -246,6 +246,25 @@ body.invilla .fab{opacity:0;pointer-events:none}.fab{transition:opacity .4s}
 .gal .ga{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fbe7a1;font-size:22px;cursor:pointer}
 .gal .ga.l{left:10px}.gal .ga.r{right:10px}
 @media(max-width:700px){.gal .ga{display:none}}
+
+.vbar{position:absolute;left:14px;right:14px;top:calc(clamp(56px,8vh,70px) + 8px);z-index:6;opacity:clamp(0,(var(--vt,0) - .015)/.03,1);pointer-events:none}
+.vbar .tr{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.22);box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.vbar .fl{position:absolute;left:0;top:0;bottom:0;width:calc(var(--vt,0)*100%);border-radius:4px;background:linear-gradient(90deg,#a87420,#e2b44a,#fbe7a1);box-shadow:0 0 10px rgba(226,180,74,.9)}
+.vbar .fl:after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff3cf;box-shadow:0 0 0 3px rgba(226,180,74,.45),0 0 14px 4px rgba(255,214,120,.9)}
+.vbar .st{position:absolute;top:0;left:0;right:0}
+.vbar b{position:absolute;top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#3a3125;border:2px solid rgba(226,180,74,.6)}
+.vbar b.on{background:#e2b44a;border-color:#fff3cf}
+.vbar b span{position:absolute;top:13px;left:50%;transform:translateX(-50%);font:800 8.5px Montserrat,sans-serif;letter-spacing:.8px;color:rgba(255,255,255,.75);white-space:nowrap;text-shadow:0 1px 4px #000}
+.vbar b.on span{color:#fbe7a1}
+.vbar b.cur span{color:#fff;font-size:9.5px}
+@media(max-width:480px){.vbar b span{display:none}.vbar b.cur span{display:block}}
+.vexit{position:absolute;right:14px;top:calc(clamp(56px,8vh,70px) + 40px);z-index:7;display:flex;align-items:center;gap:6px;font:800 11px Montserrat,sans-serif;letter-spacing:1.5px;color:#1a1207;background:var(--goldgrad);border:0;border-radius:999px;padding:10px 14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:clamp(0,(var(--vt,0) - .015)/.03,1)}
+.vexit i{font-style:normal;font-size:15px;line-height:1}
+.vchoice{position:absolute;left:50%;bottom:calc(4% + 64px);transform:translateX(-50%);display:flex;gap:10px;z-index:7;opacity:calc(1 - clamp(0,var(--vt,0)/.03,1))}
+.vchoice button{font:800 12px Montserrat,sans-serif;letter-spacing:1.2px;padding:12px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.vchoice .in{background:var(--goldgrad);color:#1a1207;border:0}
+.vchoice .out{background:rgba(12,10,7,.65);color:#fbe7a1;border:1px solid rgba(226,180,74,.6)}
+.progress{width:3px}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 </style>
 </head>
@@ -305,7 +324,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <div class="vcard" data-t="0.84"><div class="k">08 · TERAS & HAVUZ</div><h3>Teras</h3><p>Lamelli pergole, cam küpeşte ve cam balkon sistemleriyle dört mevsim dışarıda.</p><div class="chips"><span class="chip">Pergole</span><span class="chip">Küpeşte</span><span class="chip">Cam Balkon</span></div><button class="vgo" type="button" data-room="teras">GERÇEK FOTOĞRAFLAR →</button></div>
 <div class="vcard" data-t="0.98"><div class="k">ANAHTAR TESLİM</div><h3>Hayalinizdeki Ev</h3><p>Keşiften montaja tüm sistemler tek adreste. Ücretsiz keşif ve teklif için bize ulaşın.</p><div class="cta"><a class="w" href="https://wa.me/905059932562?text=Merhaba%2C%20%C3%BCcretsiz%20ke%C5%9Fif%20talep%20etmek%20istiyorum." target="_blank" rel="noopener">WhatsApp</a><a class="c" href="tel:+905059932562">0505 993 25 62</a></div></div>
 
-    <button class="vskip" type="button">TURU GEÇ ↓</button>
+    <div class="vbar" aria-hidden="true"><div class="tr"><div class="fl"></div><div class="st"><b data-t="0.02" style="left:2%"><span>GİRİŞ</span></b><b data-t="0.27" style="left:27%"><span>VİLLA</span></b><b data-t="0.37" style="left:37%"><span>SALON</span></b><b data-t="0.47" style="left:47%"><span>MUTFAK</span></b><b data-t="0.56" style="left:56%"><span>BANYO</span></b><b data-t="0.65" style="left:65%"><span>YATAK</span></b><b data-t="0.74" style="left:74%"><span>ÇOCUK</span></b><b data-t="0.84" style="left:84%"><span>TERAS</span></b><b data-t="0.98" style="left:98%"><span>İLETİŞİM</span></b></div></div></div>
+    <button class="vskip vexit" type="button" aria-label="Turdan çık"><i>✕</i> ÇIKIŞ</button>
+    <div class="vchoice"><button class="in" type="button">EVE GİR ↓</button><button class="out vskip2" type="button">GİRMEDEN GEÇ</button></div>
     <div class="vhint"><span class="mouse"></span>KAYDIRIN, KAPI AÇILSIN</div>
   </div>
 </section>
@@ -1136,6 +1157,10 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
   const pinT = { salon: .37, mutfak: .47, banyo: .56, yatak: .65, cocuk: .74, teras: .84 };
   function goT(t) { const r = sec.getBoundingClientRect(); const y = window.scrollY + r.top + t * (sec.offsetHeight - window.innerHeight); if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.6 }); else window.scrollTo({ top: y, behavior: 'smooth' }); }
   pins.forEach((p) => p.addEventListener('click', () => { if (window.openRoom) window.openRoom(p.dataset.r); else goT(pinT[p.dataset.r]); }));
+  const exitTour = () => { const n = document.getElementById('hizmetler'); if (!n) return; if (window.__lenis) window.__lenis.scrollTo(n, { duration: 1.2 }); else n.scrollIntoView({ behavior: 'smooth' }); };
+  sec.querySelectorAll('.vskip2').forEach((b) => b.addEventListener('click', exitTour));
+  sec.querySelector('.vchoice .in')?.addEventListener('click', () => goT(.12));
+  const stepEls = [...sec.querySelectorAll('.vbar b')];
   sec.querySelector('.vskip')?.addEventListener('click', () => { const n = document.getElementById('hizmetler'); if (!n) return; if (window.__lenis) window.__lenis.scrollTo(n, { duration: 1.4 }); else n.scrollIntoView({ behavior: 'smooth' }); });
 
   /* ---------- loop ---------- */
@@ -1179,6 +1204,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
       p.style.transform = `translate(${(V.x * .5 + .5) * w}px,${(-V.y * .5 + .5) * h}px)`; p.style.opacity = vis ? po : 0; p.style.pointerEvents = vis && po > .5 ? 'auto' : 'none';
       p.classList.toggle('on', Math.abs(t - pinT[p.dataset.r]) < .03); });
     sec.style.setProperty('--vt', t.toFixed(4));
+    let ci = -1; stepEls.forEach((b, i) => { const on = t >= +b.dataset.t - .03; b.classList.toggle('on', on); if (on) ci = i; }); stepEls.forEach((b, i) => b.classList.toggle('cur', i === ci));
     document.body.classList.toggle('invilla', sec.getBoundingClientRect().bottom > window.innerHeight * .5 && t < .97);
   }
   requestAnimationFrame(loop);
